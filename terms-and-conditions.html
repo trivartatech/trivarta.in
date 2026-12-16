@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Terms & Conditions — Trivarta Tech</title>
   <link rel="icon" href="assets/images/favicon.png"/>
+  <style>html{background:#060404}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-  <link rel="stylesheet" href="assets/css/style.css"/>
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=5"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
   <style>
     .legal-body{max-width:800px;margin:0 auto}
     .legal-body h2{font-size:1.3rem;margin:36px 0 12px;color:#fff}
@@ -41,6 +48,7 @@
           <a href="school-erp.html" class="nav-dropdown-item"><i class="fas fa-graduation-cap"></i>School ERP</a>
           <a href="smart-panel.html" class="nav-dropdown-item"><i class="fas fa-solar-panel"></i>Smart Panel</a>
           <a href="syllabus-content.html" class="nav-dropdown-item"><i class="fas fa-book-open"></i>Syllabus Content</a>
+          <a href="brochure.html" class="nav-dropdown-item"><i class="fas fa-file-alt"></i>Brochure</a>
         </div>
       </div>
       <div class="nav-dropdown">
@@ -52,6 +60,7 @@
         </div>
       </div>
       <a href="about.html" class="nav-link">About</a>
+      <a href="blog/index.html" class="nav-link">Blog</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
     <div class="nav-cta"><a href="contact.html" class="btn btn-primary btn-sm magnetic">Get Started</a></div>
@@ -64,12 +73,14 @@
   <a href="school-erp.html" class="mobile-nav-link"><i class="fas fa-graduation-cap"></i>School ERP</a>
   <a href="smart-panel.html" class="mobile-nav-link"><i class="fas fa-solar-panel"></i>Smart Panel</a>
   <a href="syllabus-content.html" class="mobile-nav-link"><i class="fas fa-book-open"></i>Syllabus Content</a>
+  <a href="brochure.html" class="mobile-nav-link"><i class="fas fa-file-alt"></i>Brochure</a>
   <div class="mobile-nav-section">Services</div>
   <a href="web-application.html" class="mobile-nav-link"><i class="fas fa-globe"></i>Web Application</a>
   <a href="mobile-application.html" class="mobile-nav-link"><i class="fas fa-mobile-alt"></i>Mobile Application</a>
   <a href="website-development.html" class="mobile-nav-link"><i class="fas fa-code"></i>Website Development</a>
   <div class="mobile-divider"></div>
   <a href="about.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i>About</a>
+  <a href="blog/index.html" class="mobile-nav-link"><i class="fas fa-pencil-alt"></i>Blog</a>
   <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i>Contact</a>
   <div class="mobile-divider"></div>
   <a href="contact.html" class="btn btn-primary" style="margin-top:8px">Get Started <i class="fas fa-arrow-right"></i></a>
@@ -81,7 +92,7 @@
   <div class="container">
     <div class="section-tag reveal"><i class="fas fa-file-contract"></i> Legal</div>
     <h1 class="reveal" style="font-size:clamp(1.8rem,3vw,2.8rem)">Terms & Conditions</h1>
-    <p class="reveal" style="color:var(--muted);margin-top:12px">Last updated: February 2025</p>
+    <p class="reveal" style="color:var(--muted);margin-top:12px">Last updated: May 2026</p>
   </div>
 </section>
 
@@ -90,7 +101,7 @@
     <div class="legal-body reveal">
 
       <h2>1. Acceptance of Terms</h2>
-      <p>By downloading, installing, or using the Schools 1 mobile application (Package Name: com.trivartatechpvtltd.schools1) developed by Trivarta Tech Pvt Ltd, you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our application.</p>
+      <p>By downloading, installing, or using any Trivarta Tech school mobile application published under the developer account Trivarta Tech Pvt Ltd on Google Play Store, you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our application.</p>
       <p>These terms constitute a legally binding agreement between you ("User") and Trivarta Tech Pvt Ltd ("Company", "we", "our", or "us").</p>
 
       <h2>2. User Account Responsibilities</h2>
@@ -107,6 +118,10 @@
         <h3>Unauthorized Access</h3>
         <p>Notifying us immediately of any unauthorized use of your account or any other breach of security.</p>
       </div>
+      <div class="sub-section">
+        <h3>Parental &amp; School Consent</h3>
+        <p>Users who are minors must have authorization from their school or a parent/guardian to use this application. Schools are responsible for obtaining appropriate parental consent before enrolling student or parent accounts.</p>
+      </div>
 
       <h2>3. Acceptable Use Policy</h2>
       <p>When using Schools 1, you agree NOT to:</p>
@@ -122,7 +137,7 @@
       </ul>
 
       <h2>4. Intellectual Property Rights</h2>
-      <p>The Schools 1 application, including all content, features, functionality, design, graphics, logos, icons, images, and software, is the exclusive property of Trivarta Tech Pvt Ltd and is protected by copyright, trademark, and other intellectual property laws of India and international treaties.</p>
+      <p>The Trivarta Tech school applications, including all content, features, functionality, design, graphics, logos, icons, images, and software, is the exclusive property of Trivarta Tech Pvt Ltd and is protected by copyright, trademark, and other intellectual property laws of India and international treaties.</p>
       <p>You may not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, download, store, or transmit any of the material from our application without our prior written consent.</p>
 
       <h2>5. Termination</h2>
@@ -158,7 +173,7 @@
       <h2>7. Privacy Policy</h2>
       <p>Your use of Schools 1 is also governed by our Privacy Policy, which describes how we collect, use, and protect your personal information. By using our application, you also agree to our Privacy Policy.</p>
       <p>Please review our Privacy Policy:</p>
-      <p><a href="https://trivarta.in/privacy-policy" style="color:var(--red)">https://trivarta.in/privacy-policy</a></p>
+      <p><a href="https://trivarta.in/privacy-policy.html" style="color:var(--red)">https://trivarta.in/privacy-policy.html</a></p>
 
       <h2>8. Changes to Terms</h2>
       <p>We reserve the right to modify or replace these Terms and Conditions at any time at our sole discretion. If we make material changes, we will notify you by posting the updated terms on this page and updating the "Last updated" date. Your continued use of the application after any such changes constitutes your acceptance of the new terms.</p>
@@ -201,7 +216,7 @@
         <h4>Products</h4>
         <a href="school-erp.html">School ERP</a>
         <a href="smart-panel.html">Smart Panel</a>
-        <a href="syllabus-content.html">Syllabus Content</a>
+        <a href="syllabus-content.html">Syllabus Content</a><a href="brochure.html">Brochure</a>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
@@ -212,6 +227,7 @@
       <div class="footer-col">
         <h4>Company</h4>
         <a href="about.html">About Us</a>
+        <a href="blog/index.html">Blog</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>

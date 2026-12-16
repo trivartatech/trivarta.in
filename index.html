@@ -6,14 +6,18 @@
   <title>Trivarta Tech — Digital Solutions for Schools & Businesses</title>
   <meta name="description" content="Trivarta Tech builds School ERP, mobile apps, and web solutions that transform how schools and businesses operate."/>
   <link rel="icon" href="assets/images/favicon.png"/>
+  <style>html{background:#060404}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-  <link rel="stylesheet" href="assets/css/style.css"/>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=5"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://trivarta.in/"/>
   <meta property="og:title" content="Trivarta Tech — School ERP, EdTech & Digital Solutions"/>
@@ -63,6 +67,7 @@
           <a href="school-erp.html" class="nav-dropdown-item"><i class="fas fa-graduation-cap"></i>School ERP</a>
           <a href="smart-panel.html" class="nav-dropdown-item"><i class="fas fa-solar-panel"></i>Smart Panel</a>
           <a href="syllabus-content.html" class="nav-dropdown-item"><i class="fas fa-book-open"></i>Syllabus Content</a>
+          <a href="brochure.html" class="nav-dropdown-item"><i class="fas fa-file-alt"></i>Brochure</a>
         </div>
       </div>
       <div class="nav-dropdown">
@@ -74,6 +79,7 @@
         </div>
       </div>
       <a href="about.html" class="nav-link">About</a>
+      <a href="blog/index.html" class="nav-link">Blog</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
     <div class="nav-cta">
@@ -92,12 +98,14 @@
   <a href="school-erp.html" class="mobile-nav-link"><i class="fas fa-graduation-cap"></i>School ERP</a>
   <a href="smart-panel.html" class="mobile-nav-link"><i class="fas fa-solar-panel"></i>Smart Panel</a>
   <a href="syllabus-content.html" class="mobile-nav-link"><i class="fas fa-book-open"></i>Syllabus Content</a>
+  <a href="brochure.html" class="mobile-nav-link"><i class="fas fa-file-alt"></i>Brochure</a>
   <div class="mobile-nav-section">Services</div>
   <a href="web-application.html" class="mobile-nav-link"><i class="fas fa-globe"></i>Web Application</a>
   <a href="mobile-application.html" class="mobile-nav-link"><i class="fas fa-mobile-alt"></i>Mobile Application</a>
   <a href="website-development.html" class="mobile-nav-link"><i class="fas fa-code"></i>Website Development</a>
   <div class="mobile-divider"></div>
   <a href="about.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i>About</a>
+  <a href="blog/index.html" class="mobile-nav-link"><i class="fas fa-pencil-alt"></i>Blog</a>
   <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i>Contact</a>
   <div class="mobile-divider"></div>
   <a href="contact.html" class="btn btn-primary" style="margin-top:8px">Get Started <i class="fas fa-arrow-right"></i></a>
@@ -142,6 +150,7 @@
           <a href="school-erp.html" class="btn btn-primary btn-lg magnetic">
             Explore School ERP <i class="fas fa-arrow-right"></i>
           </a>
+          <a href="https://erp.trivarta.in/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live ERP Demo</a>
           <a href="contact.html" class="btn btn-ghost btn-lg">Talk to Us</a>
         </div>
 
@@ -151,7 +160,7 @@
             <div style="width:28px;height:28px;border-radius:50%;background:var(--s2);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--red)">🏫</div>
             <div style="width:28px;height:28px;border-radius:50%;background:var(--s2);border:2px solid var(--bg);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:0.7rem">🏫</div>
             <div style="width:28px;height:28px;border-radius:50%;background:var(--s2);border:2px solid var(--bg);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:0.7rem">🏫</div>
-            <div style="width:28px;height:28px;border-radius:50%;background:var(--s3);border:2px solid var(--bg);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:var(--muted)">+147</div>
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--s3);border:2px solid var(--bg);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:var(--muted)">+50</div>
           </div>
           <div>
             <div style="display:flex;gap:2px;margin-bottom:2px">
@@ -161,7 +170,7 @@
               <i class="fas fa-star" style="color:#FF9500;font-size:0.7rem"></i>
               <i class="fas fa-star" style="color:#FF9500;font-size:0.7rem"></i>
             </div>
-            <div style="font-size:0.76rem;color:var(--muted)">Trusted by 30+ schools</div>
+            <div style="font-size:0.76rem;color:var(--muted)">Trusted by 55+ schools</div>
           </div>
         </div>
       </div>
@@ -175,15 +184,15 @@
 
         <div class="hero-stats">
           <div class="hero-stat shimmer-card">
-            <div class="hero-stat-num gradient-text" data-counter="30" data-suffix="+">0+</div>
+            <div class="hero-stat-num gradient-text" data-counter="55" data-suffix="+">0+</div>
             <div class="hero-stat-label">Schools Onboarded</div>
           </div>
           <div class="hero-stat shimmer-card">
-            <div class="hero-stat-num gradient-text" data-counter="10000" data-suffix="+">0+</div>
+            <div class="hero-stat-num gradient-text" data-counter="24000" data-suffix="+">0+</div>
             <div class="hero-stat-label">Students Managed</div>
           </div>
           <div class="hero-stat shimmer-card">
-            <div class="hero-stat-num gradient-text" data-counter="22" data-suffix="+">0+</div>
+            <div class="hero-stat-num gradient-text" data-counter="30" data-suffix="+">0+</div>
             <div class="hero-stat-label">ERP Modules</div>
           </div>
           <div class="hero-stat shimmer-card">
@@ -249,7 +258,7 @@
       <a href="school-erp.html" class="card card-featured shimmer-card glow-border reveal reveal-d1" style="text-decoration:none;display:block">
         <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
         <h3>School ERP</h3>
-        <p>Complete school management — GPS tracking, AI grading, fee collection, attendance, and real-time parent communication.</p>
+        <p>Complete school management — admissions, attendance, fees, report cards, payroll, live bus tracking, WhatsApp alerts and your school's own app.</p>
         <div class="card-link" style="margin-top:20px">Explore Product <i class="fas fa-arrow-right"></i></div>
       </a>
       <a href="smart-panel.html" class="card shimmer-card glow-border reveal reveal-d2" style="text-decoration:none;display:block">
@@ -273,15 +282,15 @@
   <div class="container">
     <div class="stats-grid reveal">
       <div class="stat-item">
-        <div class="stat-num" data-counter="30" data-suffix="+">0+</div>
+        <div class="stat-num" data-counter="55" data-suffix="+">0+</div>
         <div class="stat-label">Schools Served</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num" data-counter="10000" data-suffix="+">0+</div>
+        <div class="stat-num" data-counter="24000" data-suffix="+">0+</div>
         <div class="stat-label">Active Students</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num" data-counter="22" data-suffix="+">0+</div>
+        <div class="stat-num" data-counter="30" data-suffix="+">0+</div>
         <div class="stat-label">ERP Modules</div>
       </div>
       <div class="stat-item">
@@ -297,27 +306,31 @@
   <div class="schools-fade schools-fade-l"></div>
   <div class="schools-fade schools-fade-r"></div>
   <div class="schools-track">
-    <div class="school-badge"><div class="school-badge-icon">SV</div>Shree Vidya School</div>
-    <div class="school-badge"><div class="school-badge-icon">KP</div>Karpagam Public School</div>
-    <div class="school-badge"><div class="school-badge-icon">GN</div>Gnana Bharathi School</div>
-    <div class="school-badge"><div class="school-badge-icon">BM</div>Bharath Matha English School</div>
-    <div class="school-badge"><div class="school-badge-icon">ST</div>St. Thomas Academy</div>
-    <div class="school-badge"><div class="school-badge-icon">AK</div>Akshara Public School</div>
-    <div class="school-badge"><div class="school-badge-icon">NV</div>Navodaya Vidyalaya</div>
-    <div class="school-badge"><div class="school-badge-icon">DL</div>Delhi Public School</div>
-    <div class="school-badge"><div class="school-badge-icon">RM</div>Ryan International School</div>
-    <div class="school-badge"><div class="school-badge-icon">VK</div>Vidya Kendra School</div>
+    <div class="school-badge"><div class="school-badge-icon">BS</div>Basaveshwara School</div>
+    <div class="school-badge"><div class="school-badge-icon">CNC</div>CNC PU College &amp; Vidyadhini School</div>
+    <div class="school-badge"><div class="school-badge-icon">DRR</div>DRR School, Davangere</div>
+    <div class="school-badge"><div class="school-badge-icon">IIS</div>Indian International School, Chitradurga</div>
+    <div class="school-badge"><div class="school-badge-icon">KS</div>Kesaree School, Davangere</div>
+    <div class="school-badge"><div class="school-badge-icon">SS</div>Shayadri School (Vijayapura), Chitradurga</div>
+    <div class="school-badge"><div class="school-badge-icon">VV</div>Vidya Vikas (Nayakanahatti), Chitradurga</div>
+    <div class="school-badge"><div class="school-badge-icon">VS</div>Vasavi School</div>
+    <div class="school-badge"><div class="school-badge-icon">SG</div>Sree Gurukul School, Pavagada</div>
+    <div class="school-badge"><div class="school-badge-icon">NS</div>National School</div>
+    <div class="school-badge"><div class="school-badge-icon">MV</div>Sir MV School</div>
+    <div class="school-badge"><div class="school-badge-icon">+</div>and many more…</div>
     <!-- duplicate for seamless scroll -->
-    <div class="school-badge"><div class="school-badge-icon">SV</div>Shree Vidya School</div>
-    <div class="school-badge"><div class="school-badge-icon">KP</div>Karpagam Public School</div>
-    <div class="school-badge"><div class="school-badge-icon">GN</div>Gnana Bharathi School</div>
-    <div class="school-badge"><div class="school-badge-icon">BM</div>Bharath Matha English School</div>
-    <div class="school-badge"><div class="school-badge-icon">ST</div>St. Thomas Academy</div>
-    <div class="school-badge"><div class="school-badge-icon">AK</div>Akshara Public School</div>
-    <div class="school-badge"><div class="school-badge-icon">NV</div>Navodaya Vidyalaya</div>
-    <div class="school-badge"><div class="school-badge-icon">DL</div>Delhi Public School</div>
-    <div class="school-badge"><div class="school-badge-icon">RM</div>Ryan International School</div>
-    <div class="school-badge"><div class="school-badge-icon">VK</div>Vidya Kendra School</div>
+    <div class="school-badge"><div class="school-badge-icon">BS</div>Basaveshwara School</div>
+    <div class="school-badge"><div class="school-badge-icon">CNC</div>CNC PU College &amp; Vidyadhini School</div>
+    <div class="school-badge"><div class="school-badge-icon">DRR</div>DRR School, Davangere</div>
+    <div class="school-badge"><div class="school-badge-icon">IIS</div>Indian International School, Chitradurga</div>
+    <div class="school-badge"><div class="school-badge-icon">KS</div>Kesaree School, Davangere</div>
+    <div class="school-badge"><div class="school-badge-icon">SS</div>Shayadri School (Vijayapura), Chitradurga</div>
+    <div class="school-badge"><div class="school-badge-icon">VV</div>Vidya Vikas (Nayakanahatti), Chitradurga</div>
+    <div class="school-badge"><div class="school-badge-icon">VS</div>Vasavi School</div>
+    <div class="school-badge"><div class="school-badge-icon">SG</div>Sree Gurukul School, Pavagada</div>
+    <div class="school-badge"><div class="school-badge-icon">NS</div>National School</div>
+    <div class="school-badge"><div class="school-badge-icon">MV</div>Sir MV School</div>
+    <div class="school-badge"><div class="school-badge-icon">+</div>and many more…</div>
   </div>
 </div>
 
@@ -389,7 +402,7 @@
         <div class="comp-cell"><i class="fas fa-times-circle comp-no"></i></div>
       </div>
       <div class="comp-row">
-        <div class="comp-feature"><i class="fas fa-robot"></i>AI-Powered Grading</div>
+        <div class="comp-feature"><i class="fab fa-whatsapp"></i>WhatsApp Alerts &amp; Daily Report</div>
         <div class="comp-cell"><i class="fas fa-check-circle comp-yes"></i></div>
         <div class="comp-cell"><i class="fas fa-times-circle comp-no"></i></div>
       </div>
@@ -433,7 +446,7 @@
         </div>
         <div class="feature-item">
           <div class="feature-icon"><i class="fas fa-headset"></i></div>
-          <div><h4>Dedicated Support</h4><p>24/7 technical support with a dedicated account manager per client.</p></div>
+          <div><h4>Dedicated Support</h4><p>Support on WhatsApp and phone (Mon–Sat) with a dedicated account manager per client.</p></div>
         </div>
         <div class="feature-item">
           <div class="feature-icon"><i class="fas fa-expand-arrows-alt"></i></div>
@@ -458,10 +471,10 @@
         <div class="testimonial-quote">❝</div>
         <p class="testimonial-text">Trivarta's School ERP transformed how we manage attendance and fees. Parents get instant updates and we've cut admin work by more than half. Highly recommended for any modern school.</p>
         <div class="testimonial-author">
-          <div class="testimonial-avatar">RS</div>
+          <div class="testimonial-avatar">IIS</div>
           <div>
-            <div class="testimonial-name">Mr. Ramesh Shetty</div>
-            <div class="testimonial-role">Principal, Shree Vidya School · Chitradurga</div>
+            <div class="testimonial-name">Indian International School</div>
+            <div class="testimonial-role">Chitradurga</div>
           </div>
         </div>
       </div>
@@ -469,10 +482,10 @@
         <div class="testimonial-quote">❝</div>
         <p class="testimonial-text">The GPS tracking and the parent app gave us a huge confidence boost. Bus delays are now communicated in real time. The setup was smooth and the support team was always available.</p>
         <div class="testimonial-author">
-          <div class="testimonial-avatar">PM</div>
+          <div class="testimonial-avatar">SG</div>
           <div>
-            <div class="testimonial-name">Mrs. Priya Menon</div>
-            <div class="testimonial-role">Administrator, St. Thomas Academy · Bengaluru</div>
+            <div class="testimonial-name">Sree Gurukul School</div>
+            <div class="testimonial-role">Pavagada</div>
           </div>
         </div>
       </div>
@@ -480,10 +493,10 @@
         <div class="testimonial-quote">❝</div>
         <p class="testimonial-text">We went from paper registers to a fully digital system in under a week. The mobile app for teachers is incredibly easy to use. Our fee collection is now 100% online and on time.</p>
         <div class="testimonial-author">
-          <div class="testimonial-avatar">AK</div>
+          <div class="testimonial-avatar">DRR</div>
           <div>
-            <div class="testimonial-name">Mr. Arjun Kumar</div>
-            <div class="testimonial-role">Director, Akshara Public School · Davanagere</div>
+            <div class="testimonial-name">DRR School</div>
+            <div class="testimonial-role">Davangere</div>
           </div>
         </div>
       </div>
@@ -567,9 +580,9 @@
         <div class="plan-divider"></div>
         <div class="plan-features">
           <div class="plan-feat"><i class="fas fa-check"></i>Up to 2,000 students</div>
-          <div class="plan-feat"><i class="fas fa-check"></i>Full ERP — all 22+ modules</div>
+          <div class="plan-feat"><i class="fas fa-check"></i>Full ERP — all 30+ modules</div>
           <div class="plan-feat"><i class="fas fa-check"></i>GPS bus tracking</div>
-          <div class="plan-feat"><i class="fas fa-check"></i>AI-powered grading</div>
+          <div class="plan-feat"><i class="fas fa-check"></i>Report cards &amp; online tests</div>
           <div class="plan-feat"><i class="fas fa-check"></i>Syllabus content library</div>
           <div class="plan-feat"><i class="fas fa-check"></i>Advanced analytics</div>
           <div class="plan-feat"><i class="fas fa-check"></i>Priority support</div>
@@ -606,9 +619,10 @@
   <div class="container">
     <div class="cta-block">
       <h2>Ready to transform your <span class="gradient-text-animated">institution?</span></h2>
-      <p>Join 30+ schools and businesses that trust Trivarta Tech for their digital backbone.</p>
+      <p>Join 55+ schools and businesses that trust Trivarta Tech for their digital backbone.</p>
       <div class="cta-actions" style="margin-top:36px">
         <a href="contact.html" class="btn btn-primary btn-lg magnetic">Start Free Demo <i class="fas fa-arrow-right"></i></a>
+        <a href="https://erp.trivarta.in/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Try Live Demo</a>
         <a href="https://wa.me/918660234312" class="btn-wa btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp Us</a>
       </div>
     </div>
@@ -635,7 +649,7 @@
         <h4>Products</h4>
         <a href="school-erp.html">School ERP</a>
         <a href="smart-panel.html">Smart Panel</a>
-        <a href="syllabus-content.html">Syllabus Content</a>
+        <a href="syllabus-content.html">Syllabus Content</a><a href="brochure.html">Brochure</a>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
@@ -646,12 +660,12 @@
       <div class="footer-col">
         <h4>Company</h4>
         <a href="about.html">About Us</a>
+        <a href="blog/index.html">Blog</a>
         <a href="contact.html">Contact</a>
-        <a href="assets/brochure/Trivarta-Tech-brochure.pdf" target="_blank">Brochure</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 Trivarta Tech. All rights reserved.</p>
+      <p>&copy; 2026 Trivarta Tech. All rights reserved.</p>
       <div style="display:flex;gap:20px">
         <a href="privacy-policy.html">Privacy</a>
         <a href="terms-and-conditions.html">Terms</a>

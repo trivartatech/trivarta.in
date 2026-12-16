@@ -4,21 +4,28 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>School ERP — Trivarta Tech</title>
-  <meta name="description" content="India's most comprehensive School ERP with 22+ modules, GPS tracking, AI grading, and apps for every stakeholder."/>
+  <meta name="description" content="School ERP used by 55+ schools: admissions, attendance, fees, report cards, payroll, live bus tracking, WhatsApp alerts and your school's own Android app."/>
   <link rel="icon" href="assets/images/favicon.png"/>
+  <style>html{background:#060404}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-  <link rel="stylesheet" href="assets/css/style.css"/>
-  <script src="assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=5"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://trivarta.in/school-erp.html"/>
   <meta property="og:title" content="School ERP — Trivarta Tech"/>
-  <meta property="og:description" content="Complete school management system with GPS tracking, AI grading, fee collection, attendance, and real-time parent communication."/>
+  <meta property="og:description" content="30+ modules for admissions, attendance, fees, exams, payroll, transport and parent communication on WhatsApp and your own school app."/>
   <meta property="og:image" content="https://trivarta.in/assets/images/og-image.png"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="School ERP — Trivarta Tech"/>
-  <meta name="twitter:description" content="Complete school management system with GPS tracking, AI grading, fee collection, attendance, and real-time parent communication."/>
+  <meta name="twitter:description" content="30+ modules for admissions, attendance, fees, exams, payroll, transport and parent communication on WhatsApp and your own school app."/>
 </head>
 <body>
 
@@ -33,6 +40,7 @@
           <a href="school-erp.html" class="nav-dropdown-item"><i class="fas fa-graduation-cap"></i>School ERP</a>
           <a href="smart-panel.html" class="nav-dropdown-item"><i class="fas fa-solar-panel"></i>Smart Panel</a>
           <a href="syllabus-content.html" class="nav-dropdown-item"><i class="fas fa-book-open"></i>Syllabus Content</a>
+          <a href="brochure.html" class="nav-dropdown-item"><i class="fas fa-file-alt"></i>Brochure</a>
         </div>
       </div>
       <div class="nav-dropdown">
@@ -44,6 +52,7 @@
         </div>
       </div>
       <a href="about.html" class="nav-link">About</a>
+      <a href="blog/index.html" class="nav-link">Blog</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
     <div class="nav-cta"><a href="contact.html" class="btn btn-primary btn-sm magnetic">Get Demo</a></div>
@@ -56,12 +65,14 @@
   <a href="school-erp.html" class="mobile-nav-link"><i class="fas fa-graduation-cap"></i>School ERP</a>
   <a href="smart-panel.html" class="mobile-nav-link"><i class="fas fa-solar-panel"></i>Smart Panel</a>
   <a href="syllabus-content.html" class="mobile-nav-link"><i class="fas fa-book-open"></i>Syllabus Content</a>
+  <a href="brochure.html" class="mobile-nav-link"><i class="fas fa-file-alt"></i>Brochure</a>
   <div class="mobile-nav-section">Services</div>
   <a href="web-application.html" class="mobile-nav-link"><i class="fas fa-globe"></i>Web Application</a>
   <a href="mobile-application.html" class="mobile-nav-link"><i class="fas fa-mobile-alt"></i>Mobile Application</a>
   <a href="website-development.html" class="mobile-nav-link"><i class="fas fa-code"></i>Website Development</a>
   <div class="mobile-divider"></div>
   <a href="about.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i>About</a>
+  <a href="blog/index.html" class="mobile-nav-link"><i class="fas fa-pencil-alt"></i>Blog</a>
   <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i>Contact</a>
   <div class="mobile-divider"></div>
   <a href="contact.html" class="btn btn-primary" style="margin-top:8px">Get Demo <i class="fas fa-arrow-right"></i></a>
@@ -87,29 +98,30 @@
           <span class="hero-word">Management</span>
           <span class="hero-word"> System</span>
         </h1>
-        <p class="hero-sub">22+ modules, 9 user roles, real-time GPS tracking, AI-powered grading, Razorpay fee collection — all in one platform. Built for schools of every size.</p>
+        <p class="hero-sub">Admissions to report cards, fees to payroll, bus tracking to gate passes — 30+ modules on the web and in your school's own Android app. Parents get updates on WhatsApp, SMS and app notifications, and the management gets a daily report every evening.</p>
         <div class="hero-actions">
           <a href="contact.html" class="btn btn-primary btn-lg magnetic">Book Free Demo <i class="fas fa-arrow-right"></i></a>
+          <a href="https://erp.trivarta.in/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Try Live Demo</a>
           <a href="https://wa.me/918660234312" class="btn-wa btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp Us</a>
         </div>
       </div>
       <div class="hero-visual">
         <div class="hero-stats">
           <div class="hero-stat">
-            <div class="hero-stat-num gradient-text" data-counter="22" data-suffix="+">0+</div>
-            <div class="hero-stat-label">Modules</div>
+            <div class="hero-stat-num gradient-text" data-counter="55" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Schools &amp; Colleges</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-num gradient-text" data-counter="9">0</div>
-            <div class="hero-stat-label">User Roles</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num gradient-text" data-counter="150" data-suffix="+">0+</div>
-            <div class="hero-stat-label">Schools Live</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num gradient-text" data-counter="50000" data-suffix="+">0+</div>
+            <div class="hero-stat-num gradient-text" data-counter="24000" data-suffix="+">0+</div>
             <div class="hero-stat-label">Students</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num gradient-text" data-counter="1600" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Staff</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num gradient-text" data-counter="30" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Modules</div>
           </div>
         </div>
       </div>
@@ -122,108 +134,180 @@
   <div class="marquee-fade marquee-fade-left"></div>
   <div class="marquee-fade marquee-fade-right"></div>
   <div class="marquee-track">
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Attendance Management</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Admissions</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Face &amp; Biometric Attendance</span>
     <span class="marquee-item"><i class="fas fa-check-circle"></i>Fee Collection</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>GPS Bus Tracking</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>AI Grading</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Timetable</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Parent App</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Report Cards</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>WhatsApp Alerts</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Live Bus Tracking</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Gate Passes</span>
     <span class="marquee-item"><i class="fas fa-check-circle"></i>Payroll</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Library</span>
     <span class="marquee-item"><i class="fas fa-check-circle"></i>Hostel</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Razorpay Integration</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Attendance Management</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Your Own App</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Admissions</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Face &amp; Biometric Attendance</span>
     <span class="marquee-item"><i class="fas fa-check-circle"></i>Fee Collection</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>GPS Bus Tracking</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>AI Grading</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Timetable</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Parent App</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Report Cards</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>WhatsApp Alerts</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Live Bus Tracking</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Gate Passes</span>
     <span class="marquee-item"><i class="fas fa-check-circle"></i>Payroll</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Library</span>
     <span class="marquee-item"><i class="fas fa-check-circle"></i>Hostel</span>
-    <span class="marquee-item"><i class="fas fa-check-circle"></i>Razorpay Integration</span>
+    <span class="marquee-item"><i class="fas fa-check-circle"></i>Your Own App</span>
   </div>
 </div>
 
-<!-- USER ROLES -->
+<!-- WHAT'S NEW -->
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
+      <div class="section-tag"><i class="fas fa-star"></i> New in 2026</div>
+      <h2>What's New in School ERP</h2>
+      <p>Built with the schools that use it every day. Every update reaches all our schools at no extra cost.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal reveal-d1">
+        <div class="card-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>WhatsApp Help Desk</h3>
+        <p>Parents message the school on WhatsApp and get a menu with attendance, fee dues, homework and results. Admission enquiries are recorded, and the office is alerted as soon as a message arrives.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-icon"><i class="fas fa-file-invoice"></i></div>
+        <h3>Modern Report Cards</h3>
+        <p>One-page report card designs with weighted term and annual results, co-scholastic grades, elective subjects, signatures and a Download PDF button. Parents are notified when results are released.</p>
+      </div>
+      <div class="card reveal reveal-d3">
+        <div class="card-icon"><i class="fas fa-phone-volume"></i></div>
+        <h3>Voice &amp; Notice Announcements</h3>
+        <p>Send a recorded voice message as an in-app call, or a typed notice with files attached. It reaches every parent's phone, with a notification bell on the web too.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <div class="card-icon"><i class="fas fa-id-badge"></i></div>
+        <h3>Staff Gate Pass</h3>
+        <p>Staff request a pass in the app, it is approved, and the gate keeper scans their ID card QR on the way out and back. Gate keepers are alerted when someone is late returning.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-icon"><i class="fas fa-bus"></i></div>
+        <h3>Bus Boarding by ID Card</h3>
+        <p>Drivers scan each student's ID card as they board, so the school knows who is on the bus. Parents follow the bus live on a map.</p>
+      </div>
+      <div class="card reveal reveal-d3">
+        <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>Daily Report on WhatsApp</h3>
+        <p>Every evening the management gets attendance, fee collection and dues on WhatsApp — for one school or every branch together, with a matching PDF.</p>
+      </div>
+      <div class="card reveal reveal-d1">
+        <div class="card-icon"><i class="fas fa-camera"></i></div>
+        <h3>Admission with Photos</h3>
+        <p>Take student, father and mother passport photos with a webcam or the app, tick off documents, and print a filled enrollment form in one go.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-icon"><i class="fas fa-robot"></i></div>
+        <h3>AI Assistant</h3>
+        <p>Ask questions about your school's data in plain language, and generate question papers that teachers review before printing.</p>
+      </div>
+      <div class="card reveal reveal-d3">
+        <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>App Usage Report</h3>
+        <p>See class by class which parents are using the mobile app, so you know exactly whom to follow up with.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USER ROLES -->
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head reveal">
       <div class="section-tag"><i class="fas fa-users"></i> Who It's For</div>
-      <h2>9 Roles, One Platform</h2>
-      <p>Every stakeholder gets their own dedicated interface — designed for their specific workflows.</p>
+      <h2>Every Role, One Platform</h2>
+      <p>Each person sees only what their role allows. Permissions are set school by school.</p>
       <div class="divider"></div>
     </div>
     <div class="roles-grid">
-      <div class="role-card reveal reveal-d1"><span class="role-icon">👨‍💼</span><h4>Super Admin</h4></div>
-      <div class="role-card reveal reveal-d1"><span class="role-icon">🏫</span><h4>School Admin</h4></div>
+      <div class="role-card reveal reveal-d1"><span class="role-icon">👨‍💼</span><h4>Management</h4></div>
+      <div class="role-card reveal reveal-d1"><span class="role-icon">🏫</span><h4>Principal / Admin</h4></div>
       <div class="role-card reveal reveal-d2"><span class="role-icon">👨‍🏫</span><h4>Teacher</h4></div>
-      <div class="role-card reveal reveal-d2"><span class="role-icon">🧑‍🎓</span><h4>Student</h4></div>
-      <div class="role-card reveal reveal-d3"><span class="role-icon">👨‍👩‍👧</span><h4>Parent</h4></div>
-      <div class="role-card reveal reveal-d3"><span class="role-icon">🚌</span><h4>Driver</h4></div>
+      <div class="role-card reveal reveal-d2"><span class="role-icon">💰</span><h4>Accountant</h4></div>
+      <div class="role-card reveal reveal-d3"><span class="role-icon">🗂️</span><h4>Front Office</h4></div>
+      <div class="role-card reveal reveal-d3"><span class="role-icon">🛡️</span><h4>Gate Keeper</h4></div>
+      <div class="role-card reveal reveal-d4"><span class="role-icon">🚌</span><h4>Driver</h4></div>
+      <div class="role-card reveal reveal-d4"><span class="role-icon">🛏️</span><h4>Hostel Warden</h4></div>
       <div class="role-card reveal reveal-d4"><span class="role-icon">📚</span><h4>Librarian</h4></div>
-      <div class="role-card reveal reveal-d4"><span class="role-icon">💰</span><h4>Accountant</h4></div>
-      <div class="role-card reveal reveal-d5"><span class="role-icon">🛡️</span><h4>Security</h4></div>
+      <div class="role-card reveal reveal-d5"><span class="role-icon">📸</span><h4>Photographer</h4></div>
+      <div class="role-card reveal reveal-d5"><span class="role-icon">👨‍👩‍👧</span><h4>Parent</h4></div>
+      <div class="role-card reveal reveal-d5"><span class="role-icon">🧑‍🎓</span><h4>Student</h4></div>
     </div>
   </div>
 </section>
 
 <!-- MODULES -->
-<section class="section" style="background:var(--bg2)">
+<section class="section">
   <div class="container">
     <div class="section-head reveal">
       <div class="section-tag"><i class="fas fa-th"></i> Modules</div>
-      <h2>22+ Modules Included</h2>
-      <p>Everything a school needs — all built-in, no extra plugins required.</p>
+      <h2>30+ Modules Included</h2>
+      <p>Everything a school needs, built in. No extra plugins and no extra charge for new modules.</p>
       <div class="divider"></div>
     </div>
     <div class="module-grid reveal">
-      <span class="module-chip"><i class="fas fa-user-graduate"></i>Student Management</span>
+      <span class="module-chip"><i class="fas fa-user-plus"></i>Admissions &amp; Enquiries</span>
+      <span class="module-chip"><i class="fas fa-user-graduate"></i>Student Profiles</span>
       <span class="module-chip"><i class="fas fa-clipboard-check"></i>Attendance</span>
+      <span class="module-chip"><i class="fas fa-user-check"></i>Face Recognition Attendance</span>
+      <span class="module-chip"><i class="fas fa-fingerprint"></i>Biometric Devices</span>
       <span class="module-chip"><i class="fas fa-rupee-sign"></i>Fee Management</span>
+      <span class="module-chip"><i class="fas fa-credit-card"></i>Online Fee Payment</span>
+      <span class="module-chip"><i class="fas fa-book-open"></i>Cash Book &amp; Finance</span>
+      <span class="module-chip"><i class="fas fa-file-alt"></i>Exams &amp; Report Cards</span>
+      <span class="module-chip"><i class="fas fa-id-card-alt"></i>Admit Cards</span>
+      <span class="module-chip"><i class="fas fa-list-ol"></i>Online MCQ Tests</span>
+      <span class="module-chip"><i class="fas fa-file-signature"></i>Question Papers</span>
       <span class="module-chip"><i class="fas fa-calendar-alt"></i>Timetable</span>
-      <span class="module-chip"><i class="fas fa-file-alt"></i>Exam & Results</span>
-      <span class="module-chip"><i class="fas fa-map-marked-alt"></i>GPS Tracking</span>
-      <span class="module-chip"><i class="fas fa-book"></i>Library</span>
+      <span class="module-chip"><i class="fas fa-tasks"></i>Diary &amp; Homework</span>
+      <span class="module-chip"><i class="fas fa-users"></i>Staff &amp; Leave</span>
+      <span class="module-chip"><i class="fas fa-money-bill-wave"></i>Payroll (EPF / ESI)</span>
+      <span class="module-chip"><i class="fas fa-map-marked-alt"></i>Transport &amp; GPS</span>
       <span class="module-chip"><i class="fas fa-bed"></i>Hostel</span>
-      <span class="module-chip"><i class="fas fa-money-bill-wave"></i>Payroll</span>
-      <span class="module-chip"><i class="fas fa-bell"></i>Notifications</span>
-      <span class="module-chip"><i class="fas fa-robot"></i>AI Grading</span>
-      <span class="module-chip"><i class="fas fa-comments"></i>Parent Communication</span>
-      <span class="module-chip"><i class="fas fa-tasks"></i>Homework</span>
-      <span class="module-chip"><i class="fas fa-certificate"></i>Certificates</span>
-      <span class="module-chip"><i class="fas fa-shopping-cart"></i>Canteen</span>
-      <span class="module-chip"><i class="fas fa-medkit"></i>Health Records</span>
-      <span class="module-chip"><i class="fas fa-chart-bar"></i>Reports & Analytics</span>
-      <span class="module-chip"><i class="fas fa-door-open"></i>Gate Management</span>
-      <span class="module-chip"><i class="fas fa-camera"></i>CCTV Integration</span>
-      <span class="module-chip"><i class="fas fa-users"></i>Staff Management</span>
-      <span class="module-chip"><i class="fas fa-envelope"></i>Email & SMS</span>
-      <span class="module-chip"><i class="fas fa-mobile-alt"></i>Mobile Apps</span>
+      <span class="module-chip"><i class="fas fa-door-open"></i>Front Office &amp; Visitors</span>
+      <span class="module-chip"><i class="fas fa-ticket-alt"></i>Gate Passes</span>
+      <span class="module-chip"><i class="fas fa-book"></i>Library</span>
+      <span class="module-chip"><i class="fas fa-boxes"></i>Inventory &amp; Stationery</span>
+      <span class="module-chip"><i class="fas fa-id-card"></i>ID Cards</span>
+      <span class="module-chip"><i class="fas fa-certificate"></i>Certificates &amp; TC</span>
+      <span class="module-chip"><i class="fas fa-bullhorn"></i>Announcements</span>
+      <span class="module-chip"><i class="fab fa-whatsapp"></i>WhatsApp, SMS &amp; Email</span>
+      <span class="module-chip"><i class="fas fa-comments"></i>Chat &amp; PTM</span>
+      <span class="module-chip"><i class="fas fa-flag"></i>Houses &amp; Discipline</span>
+      <span class="module-chip"><i class="fas fa-user-friends"></i>Alumni</span>
+      <span class="module-chip"><i class="fas fa-chart-bar"></i>Reports &amp; Analytics</span>
+      <span class="module-chip"><i class="fas fa-robot"></i>AI Assistant</span>
+      <span class="module-chip"><i class="fas fa-sitemap"></i>Multi-School / Branches</span>
     </div>
   </div>
 </section>
 
-<!-- GPS FEATURE -->
-<section class="section">
+<!-- OWN APP -->
+<section class="section" style="background:var(--bg2)">
   <div class="container">
     <div class="split">
       <div class="reveal-l">
-        <div class="section-tag"><i class="fas fa-map-marker-alt"></i> GPS Tracking</div>
-        <h2>Real-Time Bus & Student Tracking</h2>
-        <p style="margin-top:16px;margin-bottom:24px">Parents know exactly where the school bus is, at every moment. Live GPS updates, route replay, and instant alerts when a child boards or exits.</p>
+        <div class="section-tag"><i class="fas fa-mobile-alt"></i> Your Own App</div>
+        <h2>Your School's Name. Your School's App.</h2>
+        <p style="margin-top:16px;margin-bottom:24px">Every school can have its own Android app on Google Play, with its own name and logo, and its own branded login page on the web. Parents, teachers, drivers and office staff all use the same app — each sees only their own screens.</p>
         <div class="feature-list">
           <div class="feature-item">
-            <div class="feature-icon"><i class="fas fa-location-arrow"></i></div>
-            <div><h4>Live Map Tracking</h4><p>Real-time bus position on an interactive map visible to parents and admins.</p></div>
+            <div class="feature-icon"><i class="fas fa-user-friends"></i></div>
+            <div><h4>For Parents</h4><p>Attendance, fees and online payment, results, diary, announcements and live bus location. One login covers all siblings.</p></div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fas fa-bell"></i></div>
-            <div><h4>Arrival Alerts</h4><p>Instant push notification when the bus is 5 minutes from your stop.</p></div>
+            <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div><h4>For Teachers</h4><p>Take attendance, enter marks, post diary and homework, and apply for leave or a gate pass from the phone.</p></div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fas fa-route"></i></div>
-            <div><h4>Route Optimisation</h4><p>AI-suggested routes to reduce fuel costs and travel time.</p></div>
+            <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+            <div><h4>For the Office &amp; Gate</h4><p>A dashboard with today's student and staff attendance, plus visitor entries, gate passes and QR scanning.</p></div>
           </div>
         </div>
       </div>
@@ -231,23 +315,68 @@
         <div class="card" style="background:var(--s2);padding:28px">
           <div style="font-size:0.78rem;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:8px">
             <span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block"></span>
+            Live on Google Play
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:var(--bg);border-radius:10px;padding:14px;border:1px solid var(--b1);display:flex;align-items:center;gap:12px">
+              <div style="font-size:1.8rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:64px">29</div>
+              <div style="font-size:0.88rem;color:#ccc">Android apps published for our schools</div>
+            </div>
+            <div style="background:var(--bg);border-radius:10px;padding:14px;border:1px solid var(--b1);display:flex;align-items:center;gap:12px">
+              <div style="font-size:1.8rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:64px"><i class="fas fa-bell"></i></div>
+              <div style="font-size:0.88rem;color:#ccc">Push notifications, WhatsApp and SMS from one place</div>
+            </div>
+            <div style="background:var(--bg);border-radius:10px;padding:14px;border:1px solid var(--b1);display:flex;align-items:center;gap:12px">
+              <div style="font-size:1.8rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;min-width:64px"><i class="fas fa-qrcode"></i></div>
+              <div style="font-size:0.88rem;color:#ccc">Connect to your school by scanning a QR code</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GPS FEATURE -->
+<section class="section">
+  <div class="container">
+    <div class="split flip">
+      <div class="reveal-r">
+        <div class="section-tag"><i class="fas fa-map-marker-alt"></i> Transport</div>
+        <h2>Live Bus Tracking &amp; Safe Boarding</h2>
+        <p style="margin-top:16px;margin-bottom:24px">Parents see where the school bus is on a live map. Drivers use the same app to share their location and record who boards.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-location-arrow"></i></div>
+            <div><h4>Live Map Tracking</h4><p>The bus position on a map, visible to parents and the school office.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
+            <div><h4>Boarding by ID Card Scan</h4><p>Drivers scan each student's ID card QR, so the bus attendance is recorded automatically.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-route"></i></div>
+            <div><h4>Routes, Stops &amp; Transport Fees</h4><p>Set up routes, stops and vehicles, assign students, and bill transport fees with the regular fee.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-l">
+        <div class="card" style="background:var(--s2);padding:28px">
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block"></span>
             3 vehicles active
           </div>
-          <!-- SVG map mockup -->
           <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;background:#0d0d0d;border:1px solid var(--b1)">
             <line x1="40" y1="100" x2="280" y2="100" stroke="#222" stroke-width="8" stroke-linecap="round"/>
             <line x1="160" y1="30" x2="160" y2="170" stroke="#222" stroke-width="8" stroke-linecap="round"/>
             <line x1="40" y1="60" x2="240" y2="140" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
-            <!-- route line -->
             <polyline points="60,140 120,100 200,80 260,60" fill="none" stroke="#FF3B30" stroke-width="2.5" stroke-dasharray="6,3" opacity="0.7"/>
-            <!-- bus icons -->
             <circle cx="120" cy="100" r="10" fill="#FF3B30" opacity="0.9"/>
             <text x="120" y="104" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">B1</text>
             <circle cx="200" cy="80" r="10" fill="#FF9500" opacity="0.9"/>
             <text x="200" y="84" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">B2</text>
             <circle cx="250" cy="62" r="10" fill="#34C759" opacity="0.9"/>
             <text x="250" y="66" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">B3</text>
-            <!-- school marker -->
             <circle cx="160" cy="100" r="6" fill="#007AFF"/>
             <text x="160" y="88" text-anchor="middle" fill="#aaa" font-size="7">School</text>
           </svg>
@@ -258,7 +387,7 @@
             </div>
             <div style="flex:1;background:var(--bg);border-radius:8px;padding:12px;border:1px solid var(--b1);text-align:center">
               <div style="font-size:0.78rem;color:var(--muted)">Bus 2</div>
-              <div style="font-size:0.85rem;font-weight:600;color:var(--orange)">Loading</div>
+              <div style="font-size:0.85rem;font-weight:600;color:var(--orange)">Boarding</div>
             </div>
             <div style="flex:1;background:var(--bg);border-radius:8px;padding:12px;border:1px solid var(--b1);text-align:center">
               <div style="font-size:0.78rem;color:var(--muted)">Bus 3</div>
@@ -271,30 +400,58 @@
   </div>
 </section>
 
-<!-- AI FEATURE -->
+<!-- FEES & EXAMS -->
 <section class="section" style="background:var(--bg2)">
   <div class="container">
-    <div class="split flip">
-      <div class="reveal-r">
-        <div class="section-tag"><i class="fas fa-robot"></i> AI Engine</div>
-        <h2>Artificial Intelligence Built Into Every Grade</h2>
-        <p style="margin-top:16px;margin-bottom:24px">Our AI engine analyses student performance across exams, homework, and participation — and provides actionable insights to teachers before problems become failures.</p>
+    <div class="section-head reveal">
+      <div class="section-tag"><i class="fas fa-layer-group"></i> Built for Indian Schools</div>
+      <h2>Fees, Exams and Staff — Done Right</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal reveal-d1">
+        <div class="card-icon"><i class="fas fa-rupee-sign"></i></div>
+        <h3>Fees</h3>
+        <p>Fee structures per class, optional fees (van, hostel, books) charged only when chosen, concessions, instant receipts, online payment, due reports and reminders on WhatsApp or SMS, and a simple cash book.</p>
+      </div>
+      <div class="card reveal reveal-d2">
+        <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Exams</h3>
+        <p>Exam schedules per section, marks entry on web or phone, a live marks-entry status page, grading scales, elective subjects, admit cards, report cards and online MCQ tests with negative marking.</p>
+      </div>
+      <div class="card reveal reveal-d3">
+        <div class="card-icon"><i class="fas fa-user-tie"></i></div>
+        <h3>Staff</h3>
+        <p>Staff attendance from biometric devices or the app, part-time timings, leave approvals, gate passes, payroll with EPF and ESI, and transfers between branches without new logins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI FEATURE -->
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <div class="reveal-l">
+        <div class="section-tag"><i class="fas fa-robot"></i> AI Assistant</div>
+        <h2>AI That Saves Teachers Time</h2>
+        <p style="margin-top:16px;margin-bottom:24px">The built-in AI assistant helps the office and teachers with everyday work. Everything it produces is checked by a person before it is used.</p>
         <div class="feature-list">
           <div class="feature-item">
-            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
-            <div><h4>Performance Prediction</h4><p>AI predicts which students are at risk of falling behind — weeks in advance.</p></div>
+            <div class="feature-icon"><i class="fas fa-file-signature"></i></div>
+            <div><h4>Question Paper Generation</h4><p>Pick the class, subject, chapters and marks — get a draft paper to review, edit and print.</p></div>
           </div>
           <div class="feature-item">
-            <div class="feature-icon"><i class="fas fa-brain"></i></div>
-            <div><h4>Auto-Grading</h4><p>Objective answer sheets are graded instantly. Teachers review subjective questions.</p></div>
+            <div class="feature-icon"><i class="fas fa-search"></i></div>
+            <div><h4>Ask Your School's Data</h4><p>Ask questions like "Which classes have the most fee dues?" and get answers from your own records.</p></div>
           </div>
           <div class="feature-item">
             <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
-            <div><h4>Smart Recommendations</h4><p>Personalised study suggestions for each student based on their learning patterns.</p></div>
+            <div><h4>Insights</h4><p>Spot trends in attendance, results and fees across classes at a glance.</p></div>
           </div>
         </div>
       </div>
-      <div class="reveal-l">
+      <div class="reveal-r">
         <div class="card" style="background:var(--s2);padding:24px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--b1)">
             <div style="width:32px;height:32px;background:var(--grad);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:#fff"><i class="fas fa-robot"></i></div>
@@ -304,18 +461,38 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="background:rgba(255,59,48,0.1);border-radius:10px 10px 2px 10px;padding:12px;border:1px solid rgba(255,59,48,0.2);max-width:85%;margin-left:auto;font-size:0.83rem;color:#ccc">
+              Make a 40-mark Class 8 Science paper on Chapters 3 to 5.
+            </div>
             <div style="background:var(--bg);border-radius:10px 10px 10px 2px;padding:12px;border:1px solid var(--b1);max-width:85%;font-size:0.83rem;color:#ccc">
-              Riya Sharma's Math score dropped 18% this month. Weakness detected in Algebra. Recommend revision exercises.
+              Draft ready: Sections A to C, 40 marks, with an answer key. Please review it before printing.
             </div>
             <div style="background:rgba(255,59,48,0.1);border-radius:10px 10px 2px 10px;padding:12px;border:1px solid rgba(255,59,48,0.2);max-width:85%;margin-left:auto;font-size:0.83rem;color:#ccc">
-              Generate a personalised practice sheet for her.
+              Which classes have the most fee dues?
             </div>
             <div style="background:var(--bg);border-radius:10px 10px 10px 2px;padding:12px;border:1px solid var(--b1);max-width:85%;font-size:0.83rem;color:#ccc">
-              Done. 15 questions focused on Equations and Factoring — shared with student and parent app. ✓
+              Here are the top 5 classes by pending fees, with the student count for each. ✓
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag"><i class="fas fa-shield-alt"></i> Safe &amp; Reliable</div>
+      <h2>Your Data, Protected</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-4">
+      <div class="card reveal reveal-d1"><div class="card-icon"><i class="fas fa-user-lock"></i></div><h3>Role Permissions</h3><p>Each role sees only what it is allowed to, and money figures stay hidden from roles without fee access.</p></div>
+      <div class="card reveal reveal-d2"><div class="card-icon"><i class="fas fa-server"></i></div><h3>Separate Database</h3><p>Each school group's data is kept in its own separate database on a secure cloud server.</p></div>
+      <div class="card reveal reveal-d3"><div class="card-icon"><i class="fas fa-history"></i></div><h3>Activity Log</h3><p>Every important change is logged, including who made it and when.</p></div>
+      <div class="card reveal reveal-d4"><div class="card-icon"><i class="fas fa-database"></i></div><h3>Regular Backups</h3><p>Data is backed up before every update, so it can always be restored.</p></div>
     </div>
   </div>
 </section>
@@ -334,11 +511,11 @@
       <div class="tech-item"><i class="fab fa-react" style="color:#61DAFB"></i><h4>React Native</h4></div>
       <div class="tech-item"><i class="fas fa-database" style="color:#00758F"></i><h4>MySQL</h4></div>
       <div class="tech-item"><i class="fab fa-google" style="color:#FBBC05"></i><h4>Firebase FCM</h4></div>
-      <div class="tech-item"><i class="fas fa-map" style="color:#34A853"></i><h4>Google Maps</h4></div>
+      <div class="tech-item"><i class="fab fa-whatsapp" style="color:#25D366"></i><h4>WhatsApp API</h4></div>
       <div class="tech-item"><i class="fas fa-credit-card" style="color:#528FF0"></i><h4>Razorpay</h4></div>
       <div class="tech-item"><i class="fab fa-android" style="color:#3DDC84"></i><h4>Android</h4></div>
-      <div class="tech-item"><i class="fab fa-apple" style="color:#fff"></i><h4>iOS</h4></div>
-      <div class="tech-item"><i class="fas fa-robot" style="color:var(--orange)"></i><h4>AI Engine</h4></div>
+      <div class="tech-item"><i class="fas fa-user-check" style="color:#fff"></i><h4>Face Recognition</h4></div>
+      <div class="tech-item"><i class="fas fa-robot" style="color:var(--orange)"></i><h4>AI Assistant</h4></div>
     </div>
   </div>
 </section>
@@ -348,9 +525,10 @@
   <div class="container">
     <div class="cta-block reveal">
       <h2>Ready to modernise your <span class="gradient-text">school?</span></h2>
-      <p>Book a free 30-minute demo and see how School ERP can transform your institution.</p>
+      <p>Book a free 30-minute demo and see how School ERP can work for your school.</p>
       <div class="cta-actions">
         <a href="contact.html" class="btn btn-primary btn-lg magnetic">Book Free Demo <i class="fas fa-arrow-right"></i></a>
+        <a href="https://erp.trivarta.in/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Try Live Demo</a>
         <a href="https://wa.me/918660234312" class="btn-wa btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp Us</a>
       </div>
     </div>
@@ -369,12 +547,12 @@
           <a href="https://wa.me/918660234312" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
-      <div class="footer-col"><h4>Products</h4><a href="school-erp.html">School ERP</a><a href="smart-panel.html">Smart Panel</a><a href="syllabus-content.html">Syllabus Content</a></div>
+      <div class="footer-col"><h4>Products</h4><a href="school-erp.html">School ERP</a><a href="smart-panel.html">Smart Panel</a><a href="syllabus-content.html">Syllabus Content</a><a href="brochure.html">Brochure</a></div>
       <div class="footer-col"><h4>Services</h4><a href="web-application.html">Web Application</a><a href="mobile-application.html">Mobile Application</a><a href="website-development.html">Website Development</a></div>
-      <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2025 Trivarta Tech. All rights reserved.</p>
+      <p>&copy; 2026 Trivarta Tech. All rights reserved.</p>
       <div style="display:flex;gap:20px"><a href="privacy-policy.html">Privacy</a><a href="terms-and-conditions.html">Terms</a><a href="account-deletion.html">Account Deletion</a></div>
     </div>
   </div>

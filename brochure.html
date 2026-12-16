@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>School's 1 Digital Brochure — Trivarta Tech</title>
+  <meta name="description" content="Flip through the School's 1 brochure online: School ERP, your school's own mobile app, modules, smart panels and syllabus content by Trivarta Tech, Chitradurga. Download the PDF free."/>
+  <link rel="icon" href="assets/images/favicon.png"/>
+  <style>html{background:#060404}</style>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=6"/>
+  <link rel="preload" as="image" href="assets/brochure/pages/page-1.webp" type="image/webp"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
+  <script src="assets/js/vendor/page-flip.browser.js?v=2.0.7" defer></script>
+  <script src="assets/js/brochure.js?v=2" defer></script>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://trivarta.in/brochure.html"/>
+  <meta property="og:title" content="School's 1 Digital Brochure — Trivarta Tech"/>
+  <meta property="og:description" content="Your whole school, run from one place. Flip through the School's 1 brochure online or download the PDF."/>
+  <meta property="og:image" content="https://trivarta.in/assets/brochure/pages/page-1.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="School's 1 Digital Brochure — Trivarta Tech"/>
+  <meta name="twitter:description" content="Your whole school, run from one place. Flip through the School's 1 brochure online or download the PDF."/>
+  <meta name="twitter:image" content="https://trivarta.in/assets/brochure/pages/page-1.jpg"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><img src="assets/images/logo.png" alt="Trivarta Tech"/></a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-toggle">Products <i class="fas fa-chevron-down"></i></div>
+        <div class="nav-dropdown-menu">
+          <a href="school-erp.html" class="nav-dropdown-item"><i class="fas fa-graduation-cap"></i>School ERP</a>
+          <a href="smart-panel.html" class="nav-dropdown-item"><i class="fas fa-solar-panel"></i>Smart Panel</a>
+          <a href="syllabus-content.html" class="nav-dropdown-item"><i class="fas fa-book-open"></i>Syllabus Content</a>
+          <a href="brochure.html" class="nav-dropdown-item"><i class="fas fa-file-alt"></i>Brochure</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown-toggle">Services <i class="fas fa-chevron-down"></i></div>
+        <div class="nav-dropdown-menu">
+          <a href="web-application.html" class="nav-dropdown-item"><i class="fas fa-globe"></i>Web Application</a>
+          <a href="mobile-application.html" class="nav-dropdown-item"><i class="fas fa-mobile-alt"></i>Mobile Application</a>
+          <a href="website-development.html" class="nav-dropdown-item"><i class="fas fa-code"></i>Website Development</a>
+        </div>
+      </div>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="blog/index.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-cta"><a href="contact.html" class="btn btn-primary btn-sm magnetic">Get Started</a></div>
+    <button class="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="/" class="mobile-nav-link"><i class="fas fa-home"></i>Home</a>
+  <div class="mobile-nav-section">Products</div>
+  <a href="school-erp.html" class="mobile-nav-link"><i class="fas fa-graduation-cap"></i>School ERP</a>
+  <a href="smart-panel.html" class="mobile-nav-link"><i class="fas fa-solar-panel"></i>Smart Panel</a>
+  <a href="syllabus-content.html" class="mobile-nav-link"><i class="fas fa-book-open"></i>Syllabus Content</a>
+  <a href="brochure.html" class="mobile-nav-link"><i class="fas fa-file-alt"></i>Brochure</a>
+  <div class="mobile-nav-section">Services</div>
+  <a href="web-application.html" class="mobile-nav-link"><i class="fas fa-globe"></i>Web Application</a>
+  <a href="mobile-application.html" class="mobile-nav-link"><i class="fas fa-mobile-alt"></i>Mobile Application</a>
+  <a href="website-development.html" class="mobile-nav-link"><i class="fas fa-code"></i>Website Development</a>
+  <div class="mobile-divider"></div>
+  <a href="about.html" class="mobile-nav-link"><i class="fas fa-info-circle"></i>About</a>
+  <a href="blog/index.html" class="mobile-nav-link"><i class="fas fa-pencil-alt"></i>Blog</a>
+  <a href="contact.html" class="mobile-nav-link"><i class="fas fa-envelope"></i>Contact</a>
+  <div class="mobile-divider"></div>
+  <a href="contact.html" class="btn btn-primary" style="margin-top:8px">Get Started <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="page-hero brochure-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="container">
+    <div class="section-tag reveal"><i class="fas fa-book-open"></i> Digital Brochure</div>
+    <h1>School's 1 <span class="gradient-text">Brochure</span></h1>
+    <p class="lead">Your whole school, run from one place. Flip through all 8 pages right here, or download the PDF to share with your team.</p>
+    <div class="brochure-hero-actions reveal">
+      <a href="assets/brochure/Schools1-Brochure-Trivarta-Tech.pdf" class="btn btn-primary btn-lg magnetic" target="_blank" rel="noopener" download><i class="fas fa-download"></i> Download PDF <span class="btn-meta">4.9 MB</span></a>
+      <a href="https://wa.me/?text=School%27s%201%20brochure%20by%20Trivarta%20Tech%20%E2%80%94%20School%20ERP%20%2B%20your%20school%27s%20own%20mobile%20app%3A%20https%3A%2F%2Ftrivarta.in%2Fbrochure.html" class="btn-wa btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>Share on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FLIPBOOK VIEWER ═══════════ -->
+<section class="brochure-viewer-section" id="viewer" data-no-sticky-cta>
+  <div class="container">
+    <div class="flipbook" id="flipbook" tabindex="0" aria-roledescription="flipbook" aria-label="School's 1 brochure, 8 pages. Use the arrow keys to turn pages.">
+      <div class="flipbook-stage">
+        <div class="book-glow" aria-hidden="true"></div>
+        <!-- Page-turn engine: StPageFlip (soft paper curl, stiff covers) -->
+        <div class="flipbook-host at-cover" id="book">
+          <div class="bk-page bk-hard" data-density="hard"><img src="assets/brochure/pages/page-1.webp" alt="Cover: School's 1 — School ERP plus Mobile App. Your whole school, run from one place." width="1240" height="1754" decoding="async" fetchpriority="high"/><span class="bk-sheen"></span></div>
+          <div class="bk-page bk-left"><img src="assets/brochure/pages/page-2.webp" alt="Page 2: About Trivarta Tech — company profile, journey and values." width="1240" height="1754" decoding="async"/><span class="bk-gutter"></span></div>
+          <div class="bk-page bk-right"><img src="assets/brochure/pages/page-3.webp" alt="Page 3: The platform — one platform, everyone on campus connected." width="1240" height="1754" decoding="async"/><span class="bk-gutter"></span></div>
+          <div class="bk-page bk-left"><img src="assets/brochure/pages/page-4.webp" alt="Page 4: All the modules your school needs." width="1240" height="1754" decoding="async"/><span class="bk-gutter"></span></div>
+          <div class="bk-page bk-right"><img src="assets/brochure/pages/page-5.webp" alt="Page 5: Your school's own mobile app, with 12 roles in one app." width="1240" height="1754" decoding="async"/><span class="bk-gutter"></span></div>
+          <div class="bk-page bk-left"><img src="assets/brochure/pages/page-6.webp" alt="Page 6: More products — Smart Panel and Syllabus Content." width="1240" height="1754" decoding="async"/><span class="bk-gutter"></span></div>
+          <div class="bk-page bk-right"><img src="assets/brochure/pages/page-7.webp" alt="Page 7: Our schools — trusted by schools across Karnataka." width="1240" height="1754" decoding="async"/><span class="bk-gutter"></span></div>
+          <div class="bk-page bk-hard" data-density="hard"><img src="assets/brochure/pages/page-8.webp" alt="Back cover: Book a free demo and contact Trivarta Tech." width="1240" height="1754" decoding="async"/><span class="bk-sheen"></span></div>
+        </div>
+        <button class="flip-nav flip-prev" id="flipPrev" aria-label="Previous page"><i class="fas fa-chevron-left"></i></button>
+        <button class="flip-nav flip-next" id="flipNext" aria-label="Next page"><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+      <div class="flipbook-toolbar">
+        <div class="flip-counter" aria-live="polite"><span id="flipLabel">Cover</span><span class="flip-count" id="flipCount">Page 1 of 8</span></div>
+        <div class="flip-progress"><span id="flipProgress"></span></div>
+        <div class="flip-tools">
+          <button class="flip-tool" id="flipZoom" aria-label="Read this page full size" title="Read full size"><i class="fas fa-search-plus"></i></button>
+          <button class="flip-tool" id="flipFull" aria-label="Full screen" title="Full screen"><i class="fas fa-expand"></i></button>
+          <a class="flip-tool" href="assets/brochure/Schools1-Brochure-Trivarta-Tech.pdf" target="_blank" rel="noopener" download aria-label="Download PDF" title="Download PDF"><i class="fas fa-download"></i></a>
+        </div>
+      </div>
+
+      <div class="flip-thumbs" id="flipThumbs" role="tablist" aria-label="Brochure pages"></div>
+      <p class="flip-hint"><i class="fas fa-hand-pointer"></i> <span class="hint-desktop">Drag a page corner to turn it like real paper — or click a page, or use your arrow keys.</span><span class="hint-touch">Swipe or drag a corner to turn. Tap <i class="fas fa-search-plus"></i> to read a page full size.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ INSIDE THE BROCHURE ═══════════ -->
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag"><i class="fas fa-layer-group"></i> Inside</div>
+      <h2>What's in the Brochure</h2>
+      <p>Eight pages covering the School's 1 platform, its modules and mobile app, our classroom products, and the schools that already use it.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="brochure-index">
+      <button class="bi-card reveal" data-goto="1">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-1-thumb.webp" alt="Brochure cover: School's 1 School ERP plus Mobile App" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">Cover</span><span class="bi-title">Your whole school, run from one place</span><span class="bi-text">Admissions, attendance, fees, exams, transport, payroll and parent communication — on the web and on your school's own mobile app.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="2">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-2-thumb.webp" alt="Page 2: About Trivarta Tech company profile" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">01 · Company Profile</span><span class="bi-title">About Trivarta Tech</span><span class="bi-text">A Chitradurga software company building for schools since 2018 — software that works on budget phones, slow internet and in Indian languages.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="3">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-3-thumb.webp" alt="Page 3: The School's 1 platform connecting everyone on campus" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">02 · The Platform</span><span class="bi-title">One platform. Everyone connected.</span><span class="bi-text">Management, office, teachers, parents and transport on the same live data — plus multi-branch control from a single login.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="4">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-4-thumb.webp" alt="Page 4: All School ERP modules" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">03 · Modules</span><span class="bi-title">All the modules your school needs</span><span class="bi-text">Admissions, QR &amp; face attendance, fees &amp; accounts, exams &amp; report cards, timetable, WhatsApp alerts, transport and more.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="5">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-5-thumb.webp" alt="Page 5: Your school's own branded mobile app" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">04 · Mobile App</span><span class="bi-title">Your school's own app</span><span class="bi-text">Your name and logo on Google Play, 12 roles in one app, live bus tracking, online fees — and go-live in 30 days.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="6">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-6-thumb.webp" alt="Page 6: Smart Panel and Syllabus Content" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">05 · More Products</span><span class="bi-title">Smart classrooms, ready-made content</span><span class="bi-text">4K interactive smart panels from 55" to 98", and a complete Class 1–12 digital curriculum for CBSE, ICSE and State boards.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="7">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-7-thumb.webp" alt="Page 7: Schools across Karnataka using School's 1" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">06 · Our Schools</span><span class="bi-title">Trusted across Karnataka</span><span class="bi-text">Schools and colleges from Chitradurga and Davangere to Pavagada — and what their leaders say about the platform.</span></span>
+      </button>
+      <button class="bi-card reveal" data-goto="8">
+        <span class="bi-thumb"><img src="assets/brochure/pages/page-8-thumb.webp" alt="Back cover: contact Trivarta Tech and book a free demo" loading="lazy" width="360" height="509"/></span>
+        <span class="bi-body"><span class="bi-num">Back Cover</span><span class="bi-title">Let's build a smarter school, together</span><span class="bi-text">Book a free 30-minute demo. Office in Chitradurga, support on WhatsApp &amp; phone, Mon–Sat 9 AM–4.30 PM.</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-block reveal">
+      <h2>Seen enough? See it <span class="gradient-text">live.</span></h2>
+      <p>Try the School's 1 demo yourself, or book a free 30-minute walkthrough with our team.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-primary btn-lg magnetic">Book Free Demo <i class="fas fa-arrow-right"></i></a>
+        <a href="https://erp.trivarta.in/" class="btn btn-ghost btn-lg" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Try Live Demo</a>
+        <a href="https://wa.me/918660234312" class="btn-wa btn-lg" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ READING MODE (zoom) ═══════════ -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Brochure page, full size" hidden>
+  <div class="reader-bar">
+    <span class="reader-title" id="readerTitle">Page 1 of 8</span>
+    <div class="reader-actions">
+      <button class="flip-tool" id="readerPrev" aria-label="Previous page"><i class="fas fa-chevron-left"></i></button>
+      <button class="flip-tool" id="readerNext" aria-label="Next page"><i class="fas fa-chevron-right"></i></button>
+      <button class="flip-tool reader-close" id="readerClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+  <div class="reader-scroll" id="readerScroll" data-lenis-prevent>
+    <img id="readerImg" alt="" decoding="async"/>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/images/logo.png" alt="Trivarta Tech"/></div>
+        <p>Building tomorrow's digital infrastructure for schools and businesses across India.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/share/1b9g1ammKU/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/trivarta_tech.pvt_ltd?igsh=MXF6M2E4aDhtMnczaw%3D%3D&utm_source=qr" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/918660234312" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Products</h4><a href="school-erp.html">School ERP</a><a href="smart-panel.html">Smart Panel</a><a href="syllabus-content.html">Syllabus Content</a><a href="brochure.html">Brochure</a></div>
+      <div class="footer-col"><h4>Services</h4><a href="web-application.html">Web Application</a><a href="mobile-application.html">Mobile Application</a><a href="website-development.html">Website Development</a></div>
+      <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Trivarta Tech. All rights reserved.</p>
+      <div style="display:flex;gap:20px"><a href="privacy-policy.html">Privacy</a><a href="terms-and-conditions.html">Terms</a><a href="account-deletion.html">Account Deletion</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/918660234312" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Sticky CTA -->
+<div class="sticky-cta">
+  <p>Ready to digitise your school? <strong>Get a free 30-min demo.</strong></p>
+  <a href="contact.html" class="btn btn-primary btn-sm">Book Free Demo <i class="fas fa-arrow-right"></i></a>
+  <button class="sticky-cta-close" aria-label="Close">&times;</button>
+</div>
+</body>
+</html>

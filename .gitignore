@@ -1,1 +1,4 @@
 .claude/
+
+# generated deploy bundle (rebuilt on every deploy)
+trivarta-site-deploy.zip
