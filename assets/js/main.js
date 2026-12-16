@@ -390,7 +390,7 @@
       var rip = document.createElement('span');
       rip.style.cssText =
         'position:absolute;border-radius:50%;pointer-events:none;' +
-        'background:rgba(255,255,255,0.25);' +
+        'background:' + (/btn-primary|btn-wa/.test(btn.className) ? 'rgba(255,255,255,0.3)' : 'rgba(12,102,204,0.16)') + ';' +
         'width:' + sz + 'px;height:' + sz + 'px;' +
         'left:'  + (e.clientX - r.left - sz / 2) + 'px;' +
         'top:'   + (e.clientY - r.top  - sz / 2) + 'px;' +
