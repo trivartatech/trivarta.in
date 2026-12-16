@@ -669,11 +669,18 @@
   }
 
   /* ── Active nav link ──────────────────────────────── */
-  var path = window.location.pathname.replace(/\/$/, '') || '/';
+  /* compare resolved paths without ".html" / "index", so clean URLs
+     (/brochure), relative links (blog's "index.html") and section
+     pages (/blog/some-article → Blog) all match */
+  function normPath(p) {
+    return p.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+  }
+  var path = normPath(window.location.pathname);
   document.querySelectorAll('.nav-link[href]').forEach(function (a) {
-    var href = a.getAttribute('href').replace(/\/$/, '') || '/';
     a.classList.remove('active');
-    if (href === path || (href !== '/' && href !== '' && path.endsWith(href))) {
+    if (a.host !== window.location.host) return;
+    var href = normPath(a.pathname);
+    if (href === path || (href !== '/' && path.indexOf(href + '/') === 0)) {
       a.classList.add('active');
     }
   });
