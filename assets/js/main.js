@@ -289,7 +289,7 @@
         if (p.y > H) p.y = 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(239,68,68,' + p.o + ')';
+        ctx.fillStyle = 'rgba(92,165,255,' + p.o + ')';
         ctx.fill();
       });
       /* connect nearby particles */
@@ -300,7 +300,7 @@
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 90) {
             ctx.beginPath();
-            ctx.strokeStyle = 'rgba(239,68,68,' + (0.06 * (1 - dist / 90)) + ')';
+            ctx.strokeStyle = 'rgba(92,165,255,' + (0.08 * (1 - dist / 90)) + ')';
             ctx.lineWidth = 0.5;
             ctx.moveTo(particles[a].x, particles[a].y);
             ctx.lineTo(particles[b].x, particles[b].y);
@@ -315,7 +315,7 @@
         var dc = Math.sqrt(dxc * dxc + dyc * dyc);
         if (dc < 140) {
           ctx.beginPath();
-          ctx.strokeStyle = 'rgba(249,115,22,' + (0.14 * (1 - dc / 140)) + ')';
+          ctx.strokeStyle = 'rgba(252,66,54,' + (0.16 * (1 - dc / 140)) + ')';
           ctx.lineWidth = 0.6;
           ctx.moveTo(particles[c].x, particles[c].y);
           ctx.lineTo(pMouse.x, pMouse.y);
