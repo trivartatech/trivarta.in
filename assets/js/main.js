@@ -349,7 +349,7 @@
     });
 
     /* Cursor spotlight glow on cards */
-    document.querySelectorAll('.card, .glass, .role-card, .hero-stat, .pricing-card-new, .testimonial-card, .feature-item').forEach(function (el) {
+    document.querySelectorAll('.card, .glass, .role-card, .hero-stat, .pricing-card-new, .testimonial-card, .feature-item, .bento-tile').forEach(function (el) {
       el.classList.add('spotlight-host');
       var layer = document.createElement('span');
       layer.className = 'spotlight-layer';
@@ -431,6 +431,8 @@
       gsap.set(heroSub,     { opacity: 0, y: 20 });
       gsap.set(heroActions, { opacity: 0, y: 20 });
       gsap.set(heroVisual,  { opacity: 0, x: 50, scale: 0.96 });
+      var heroDash = document.querySelectorAll('.dash-stage');
+      if (heroDash.length) gsap.set(heroDash, { opacity: 0, y: 120 });
 
       fontsReady.then(function () {
         var heroSplit = null;
@@ -450,6 +452,7 @@
         tl.to(heroSub,     { opacity: 1, y: 0, duration: 0.7 }, '-=0.45')
           .to(heroActions, { opacity: 1, y: 0, duration: 0.7 }, '-=0.45')
           .to(heroVisual,  { opacity: 1, x: 0, scale: 1, duration: 0.8, stagger: 0.1 }, '-=0.55');
+        if (heroDash.length) tl.to(heroDash, { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, '-=0.6');
       });
     }
 
@@ -736,6 +739,7 @@
     var closeBtn = bar.querySelector('.sticky-cta-close');
     if(closeBtn) closeBtn.addEventListener('click', function(){
       bar.classList.remove('show');
+      document.body.classList.remove('has-sticky');
       closed = true;
       try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
     });
@@ -758,11 +762,10 @@
       var docH = document.documentElement.scrollHeight;
       var winH = window.innerHeight;
       var nearBottom = scrollY + winH > docH - 300;
-      if(scrollY > 400 && !nearBottom && blockers === 0){
-        bar.classList.add('show');
-      } else {
-        bar.classList.remove('show');
-      }
+      var show = scrollY > 400 && !nearBottom && blockers === 0;
+      bar.classList.toggle('show', show);
+      if (show) document.body.style.setProperty('--sticky-h', bar.offsetHeight + 'px');
+      document.body.classList.toggle('has-sticky', show); /* lifts the chat + back-to-top buttons */
     }
   })();
 
@@ -784,6 +787,231 @@
     window.addEventListener('pageshow', function(e){
       if(e.persisted) document.documentElement.classList.remove('page-transition-out');
     });
+  })();
+
+  /* ── Help assistant (scripted answers + WhatsApp hand-off) ── */
+  (function () {
+    if (document.querySelector('.ta-launch')) return;
+    var WA = 'https://wa.me/918660234312';
+    var PHONE = '+91 86602 34312';
+    var EMAIL = 'contactus@trivarta.in';
+    function wa(text) { return WA + '?text=' + encodeURIComponent(text); }
+
+    /* answers — kept in step with the site's own pages */
+    var L = {
+      demo:    { href: 'https://erp.trivarta.in/', label: 'Try the live ERP demo', icon: 'fa-play-circle', ext: true },
+      book:    { href: '/contact.html', label: 'Book a free demo', icon: 'fa-calendar-check' },
+      erp:     { href: '/school-erp.html', label: 'School ERP features', icon: 'fa-graduation-cap' },
+      pricing: { href: '/index.html#savings', label: 'Savings calculator', icon: 'fa-calculator' },
+      brochure:{ href: '/brochure.html', label: 'Read the brochure', icon: 'fa-book-open' },
+      panel:   { href: '/smart-panel.html', label: 'Smart Panel', icon: 'fa-chalkboard' },
+      syl:     { href: '/syllabus-content.html', label: 'Syllabus Content', icon: 'fa-book' },
+      contact: { href: '/contact.html', label: 'Contact page', icon: 'fa-envelope' },
+      call:    { href: 'tel:+918660234312', label: 'Call us', icon: 'fa-phone' }
+    };
+    var INTENTS = [
+      { k: /\b(hi|hello|hey|namaste|namaskara|good (morning|afternoon|evening))\b/i,
+        a: 'Hello! 👋 How can I help you today? You can ask about the School ERP, pricing, a demo, or our apps and websites.' },
+      { k: /\b(price|pricing|costs?|charges?|plans?|quote|how much|rates?|budget|afford)\b/i,
+        a: 'Our plans are priced <b>per school, per year</b>, based on student count and the modules you need:<ul><li><b>Starter</b> — up to 500 students</li><li><b>Growth</b> — up to 2,000 students, all 30+ modules</li><li><b>Enterprise</b> — unlimited students, Smart Panel and custom features</li></ul>Tell us about your school and we\'ll send an exact quote.',
+        l: ['book', 'wa:Hi Trivarta, I would like a price quote for the School ERP.'] },
+      { k: /\b(demo|trial|try|test drive|see it|show me)\b/i,
+        a: 'You can explore the <b>live ERP demo</b> right now, or book a <b>free 30-minute guided demo</b> with our team.',
+        l: ['demo', 'book'] },
+      { k: /\b(erp|modules?|features?|what can|attendance|fees?|exams?|report cards?|payroll|timetable|library|hostel|admissions?|face|biometric|marks)\b/i,
+        a: 'The Trivarta School ERP has <b>30+ modules</b>, including:<ul><li>Admissions, attendance (face &amp; biometric) and timetable</li><li>Fees with online payment, receipts and reminders</li><li>Exams, report cards and online MCQ tests</li><li>Payroll, staff leave, library, hostel and inventory</li><li>Live GPS bus tracking and WhatsApp alerts</li></ul>',
+        l: ['erp', 'demo'] },
+      { k: /\b(bus|buses|gps|transport|track(ing)?|van|drivers?)\b/i,
+        a: 'Parents can see the school bus <b>live on the map</b> in the app, and get alerts when it\'s close to their stop or reaches school.',
+        l: ['erp'] },
+      { k: /\b(apps?|android|ios|iphone|play ?store|mobile)\b/i,
+        a: 'Yes — parents and teachers get the <b>Schools 1 app</b> on Android and iOS: attendance, homework, results, fee payments, bus tracking and notices. We can also publish an app with <b>your school\'s own name and logo</b>. We build custom mobile apps for businesses too.',
+        l: ['erp', 'book'] },
+      { k: /\b(whatsapp|sms|notifications?|alerts?|circulars?)\b/i,
+        a: 'The ERP sends <b>automatic WhatsApp updates</b> to parents: daily reports, absence alerts, fee receipts and reminders, and circulars.',
+        l: ['erp'] },
+      { k: /\b(setup|set up|onboard\w*|how long|migrat\w*|training|implement\w*|go live)\b/i,
+        a: 'Most schools are <b>fully onboarded in 3–5 working days</b>. Our team handles data migration, staff training and configuration — no technical knowledge needed.',
+        l: ['book'] },
+      { k: /\b(secur\w*|safe\w*|privacy|data|backups?|encrypt\w*)\b/i,
+        a: 'All data is <b>encrypted in transit and at rest</b> on secure cloud servers, with role-based access so only authorised staff see sensitive records. We never sell or share student data.' },
+      { k: /\b(support|help ?desk|problems?|issues?|complain\w*|timings?|working hours)\b/i,
+        a: 'Every school gets a <b>dedicated account manager</b>, plus support on WhatsApp and phone, <b>Mon–Sat, 9 AM–7 PM IST</b>. Training and product updates are included.',
+        l: ['wa:Hi Trivarta, I need support.', 'call'] },
+      { k: /\b(smart ?panels?|panels?|smart ?boards?|interactive|smart ?class\w*)\b/i,
+        a: 'The <b>Trivarta Smart Panel</b> is a 4K interactive flat panel for classrooms — 40-point touch, dual OS and a built-in K-12 content library.',
+        l: ['panel', 'book'] },
+      { k: /\b(syllabus|content|videos?|cbse|icse|state boards?|curriculum|lessons?|ncert)\b/i,
+        a: 'Our <b>Syllabus Content</b> covers CBSE, ICSE and major State Boards for Classes 1–12: 90,000+ animated videos, 350,000+ recorded lectures and 17 million+ practice questions, aligned to NEP 2020.',
+        l: ['syl'] },
+      { k: /\b(websites?|web ?sites?|web apps?|web application\w*|software|custom|develop\w*|build)\b/i,
+        a: 'Besides schools, we build <b>websites, web applications and mobile apps</b> for businesses — from admin panels to full SaaS platforms, using Laravel, Vue, React and React Native.',
+        l: ['wa:Hi Trivarta, I would like to discuss a website / app project.', 'contact'] },
+      { k: /\b(brochure|pdf|catalogue?|download)\b/i,
+        a: 'You can flip through our brochure right here on the site.',
+        l: ['brochure'] },
+      { k: /\b(contact|phone|call|number|e-?mail|address|where|location|office|visit)\b/i,
+        a: 'You can reach us at:<ul><li>📞 <a href="tel:+918660234312">' + PHONE + '</a></li><li>✉️ <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li>📍 D.R.M Hospital Building, KSRTC Depot Road, Chitradurga 577501</li></ul>',
+        l: ['wa:Hi Trivarta!', 'contact'] },
+      { k: /\b(savings?|roi|save time|calculat\w*)\b/i,
+        a: 'Try our <b>savings calculator</b> — set your number of students and staff to see an estimate of the hours saved each year.',
+        l: ['pricing'] },
+      { k: /\b(schools?|clients?|who uses?|customers?|trust\w*)\b/i,
+        a: '<b>55+ schools</b> across Karnataka use Trivarta, managing over 24,000 students — including schools in Chitradurga, Davangere, Pavagada and Vijayapura.',
+        l: ['demo', 'book'] },
+      { k: /\b(thanks?|ok(ay)?|great|cool|nice|super)\b/i,
+        a: 'You\'re welcome! 😊 Anything else I can help with?' }
+    ];
+    var QUICK = ['Pricing', 'ERP features', 'Book a demo', 'Parent app', 'Setup time', 'Support', 'Contact'];
+
+    var root = document.createElement('div');
+    root.className = 'ta';
+    root.innerHTML =
+      '<button class="ta-launch" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="taPanel">' +
+        '<i class="fas fa-comment-dots ta-ic ta-ic-chat"></i><i class="fas fa-times ta-ic ta-ic-close"></i>' +
+        '<span class="ta-badge" hidden>1</span>' +
+      '</button>' +
+      '<div class="ta-teaser" role="status"><button type="button" aria-label="Dismiss">&times;</button>Hi! 👋 Have a question about Trivarta? I can help.</div>' +
+      '<section class="ta-panel" id="taPanel" role="dialog" aria-label="Trivarta assistant" aria-modal="false">' +
+        '<header class="ta-head"><div class="ta-av">T</div><div><b>Trivarta Assistant</b><span>Instant answers · team on WhatsApp</span></div>' +
+          '<button class="ta-x" type="button" aria-label="Close chat">&times;</button></header>' +
+        '<div class="ta-body" data-lenis-prevent aria-live="polite"></div>' +
+        '<div class="ta-quick" data-lenis-prevent></div>' +
+        '<form class="ta-form" autocomplete="off"><input type="text" maxlength="300" placeholder="Type your question…" aria-label="Your question"/>' +
+          '<button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button></form>' +
+        '<div class="ta-foot">Automated answers · <a href="' + WA + '" target="_blank" rel="noopener">chat with a person on WhatsApp</a></div>' +
+      '</section>';
+    document.body.appendChild(root);
+
+    var launch = root.querySelector('.ta-launch');
+    var badge = root.querySelector('.ta-badge');
+    var teaser = root.querySelector('.ta-teaser');
+    var panel = root.querySelector('.ta-panel');
+    var body = root.querySelector('.ta-body');
+    var quick = root.querySelector('.ta-quick');
+    var form = root.querySelector('.ta-form');
+    var input = form.querySelector('input');
+    var started = false, busy = false, queue = [];
+
+    var seen = false;
+    try { seen = localStorage.getItem('ta-seen') === '1'; } catch (e) {}
+    if (!seen) badge.hidden = false;
+
+    QUICK.forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ta-q'; b.textContent = q;
+      b.addEventListener('click', function () { ask(q); });
+      quick.appendChild(b);
+    });
+
+    function scrollDown() { body.scrollTop = body.scrollHeight; }
+    function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function addMsg(html, who) {
+      var m = document.createElement('div');
+      m.className = 'ta-msg ' + who;
+      m.innerHTML = html;
+      body.appendChild(m);
+      scrollDown();
+    }
+    function addLinks(keys, question) {
+      if (!keys || !keys.length) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'ta-links';
+      keys.forEach(function (k) {
+        var a = document.createElement('a');
+        if (k.indexOf('wa:') === 0) {
+          a.href = wa(k.slice(3)); a.className = 'ta-link wa'; a.target = '_blank'; a.rel = 'noopener';
+          a.innerHTML = '<i class="fab fa-whatsapp"></i>Chat on WhatsApp';
+        } else if (k === 'wa-q') {
+          a.href = wa('Hi Trivarta, ' + question); a.className = 'ta-link wa'; a.target = '_blank'; a.rel = 'noopener';
+          a.innerHTML = '<i class="fab fa-whatsapp"></i>Ask our team on WhatsApp';
+        } else {
+          var d = L[k]; if (!d) return;
+          a.href = d.href; a.className = 'ta-link';
+          if (d.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+          a.innerHTML = '<i class="fas ' + d.icon + '"></i>' + d.label;
+        }
+        wrap.appendChild(a);
+      });
+      body.appendChild(wrap);
+      scrollDown();
+    }
+    function reply(html, links, question) {
+      busy = true;
+      var t = document.createElement('div');
+      t.className = 'ta-typing';
+      t.innerHTML = '<i></i><i></i><i></i>';
+      body.appendChild(t); scrollDown();
+      setTimeout(function () {
+        t.remove();
+        addMsg(html, 'bot');
+        addLinks(links, question);
+        busy = false;
+        if (queue.length) ask(queue.shift());
+      }, REDUCED ? 0 : 550 + Math.min(html.length, 400));
+    }
+    function answer(q) {
+      var text = q.toLowerCase();
+      if (/^book a demo$/i.test(q)) return INTENTS[2];
+      if (/^parent app$/i.test(q)) return INTENTS[5];
+      for (var i = 0; i < INTENTS.length; i++) if (INTENTS[i].k.test(text)) return INTENTS[i];
+      return null;
+    }
+    function ask(q) {
+      q = q.trim();
+      if (!q) return;
+      if (busy) { queue.push(q); return; }
+      addMsg(esc(q), 'me');
+      var hit = answer(q);
+      if (hit) reply(hit.a, hit.l, q);
+      else reply('I\'m not sure about that one — but our team can answer on WhatsApp, usually within minutes during working hours.', ['wa-q', 'call'], q);
+    }
+
+    function open() {
+      document.documentElement.classList.add('ta-open');
+      launch.setAttribute('aria-expanded', 'true');
+      launch.setAttribute('aria-label', 'Close chat');
+      teaser.classList.remove('show');
+      badge.hidden = true;
+      try { localStorage.setItem('ta-seen', '1'); sessionStorage.setItem('ta-teased', '1'); } catch (e) {}
+      if (!started) {
+        started = true;
+        addMsg('Hi there! 👋 I\'m the Trivarta assistant.', 'bot');
+        reply('Ask me anything about our <b>School ERP</b>, <b>Smart Panel</b>, <b>Syllabus Content</b> or <b>app &amp; website development</b> — or tap a topic below.', ['demo', 'wa:Hi Trivarta!']);
+      }
+      if (window.matchMedia('(pointer: fine)').matches) setTimeout(function () { input.focus(); }, 350);
+    }
+    function close() {
+      document.documentElement.classList.remove('ta-open');
+      launch.setAttribute('aria-expanded', 'false');
+      launch.setAttribute('aria-label', 'Open chat');
+    }
+    function isOpen() { return document.documentElement.classList.contains('ta-open'); }
+
+    launch.addEventListener('click', function () { isOpen() ? close() : open(); });
+    root.querySelector('.ta-x').addEventListener('click', function () { close(); launch.focus(); });
+    teaser.addEventListener('click', function (e) {
+      if (e.target.tagName === 'BUTTON') {
+        teaser.classList.remove('show');
+        try { sessionStorage.setItem('ta-teased', '1'); } catch (err) {}
+        return;
+      }
+      open();
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { close(); launch.focus(); } });
+
+    /* a gentle nudge, once per visit */
+    var teased = false;
+    try { teased = sessionStorage.getItem('ta-teased') === '1'; } catch (e) {}
+    if (!teased) {
+      setTimeout(function () {
+        if (isOpen()) return;
+        teaser.classList.add('show');
+        try { sessionStorage.setItem('ta-teased', '1'); } catch (e) {}
+        setTimeout(function () { teaser.classList.remove('show'); }, 9000);
+      }, 14000);
+    }
   })();
 
   /* ── GA4 — loaded only after consent ────────────── */
