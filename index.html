@@ -12,13 +12,13 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=11"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=12"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/main.js?v=10" defer></script>
-  <script src="assets/js/widgets.js?v=3" defer></script>
+  <script src="assets/js/widgets.js?v=4" defer></script>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://trivarta.in/"/>
   <meta property="og:title" content="Trivarta Tech — School ERP, EdTech & Digital Solutions"/>
@@ -160,98 +160,128 @@
     <div class="dash-stage" id="dashStage">
       <div class="dash-glow"></div>
       <div class="dash-tilt">
-      <div class="dash" id="liveDash" aria-label="Animated preview of the Trivarta School ERP dashboard">
+      <div class="dash" id="liveDash" aria-label="Animated preview of the School's 1 ERP dashboard (sample data)">
         <div class="dash-top">
           <div class="dash-dots"><i></i><i></i><i></i></div>
-          <div class="dash-url"><i class="fas fa-lock"></i> erp.trivarta.in/dashboard</div>
+          <div class="dash-url"><i class="fas fa-lock"></i> erp.trivarta.in/school/dashboard</div>
           <div class="dash-live"><span></span>Live</div>
         </div>
-        <div class="dash-body">
-          <aside class="dash-side">
-            <div class="dash-logo">T</div>
-            <i class="fas fa-th-large on"></i>
-            <i class="fas fa-user-graduate"></i>
-            <i class="fas fa-rupee-sign"></i>
-            <i class="fas fa-calendar-check"></i>
-            <i class="fas fa-bus"></i>
-            <i class="fas fa-chart-pie"></i>
-            <i class="fab fa-whatsapp"></i>
+        <div class="ew">
+          <aside class="ew-side" aria-hidden="true">
+            <div class="ew-brand"><span class="ew-logo">S1</span><div><b>School's 1</b><span>Trivarta Demo School</span></div></div>
+            <nav class="ew-nav">
+              <a class="on"><i class="fas fa-table-cells-large"></i>Dashboard</a>
+              <div class="ew-glabel">Administration</div>
+              <a><i class="fas fa-sitemap"></i>Academic Structure<em class="fas fa-chevron-right"></em></a>
+              <a><i class="fas fa-user-graduate"></i>Student Management<em class="fas fa-chevron-right"></em></a>
+              <a data-ew-nav="att"><i class="fas fa-clipboard-check"></i>Attendance<em class="fas fa-chevron-right"></em></a>
+              <a><i class="fas fa-file-pen"></i>Examinations<em class="fas fa-chevron-right"></em></a>
+              <div class="ew-glabel">Finance</div>
+              <a data-ew-nav="fee"><i class="fas fa-wallet"></i>Fee Management<em class="fas fa-chevron-right"></em></a>
+              <a><i class="fas fa-indian-rupee-sign"></i>Finance<em class="fas fa-chevron-right"></em></a>
+              <div class="ew-glabel">HR</div>
+              <a><i class="fas fa-briefcase"></i>Staff &amp; HR<em class="fas fa-chevron-right"></em></a>
+              <div class="ew-glabel">Operations</div>
+              <a data-ew-nav="front"><i class="fas fa-door-open"></i>Front Office<em class="fas fa-chevron-right"></em></a>
+              <a><i class="fas fa-bus"></i>Transport<em class="fas fa-chevron-right"></em></a>
+              <a><i class="fas fa-bed"></i>Hostel<em class="fas fa-chevron-right"></em></a>
+            </nav>
+            <div class="ew-user"><span class="ew-uav">A</span><div><b>Admin</b><span>Principal</span></div></div>
           </aside>
-          <div class="dash-main">
-            <div class="dash-head">
-              <div>
-                <div class="dash-hello">Good morning, Principal</div>
-                <div class="dash-school">Trivarta Demo School · 2026–27</div>
-              </div>
-              <div class="dash-head-r">
-                <span class="dash-chip"><i class="fas fa-calendar-day"></i> <b data-dash-date>Today</b></span>
-                <span class="dash-bell"><i class="fas fa-bell"></i><em data-dash-notif>3</em></span>
-              </div>
-            </div>
 
-            <div class="dash-kpis">
-              <div class="kpi">
-                <div class="kpi-ic ic-blue"><i class="fas fa-user-graduate"></i></div>
-                <div class="kpi-num" data-dash-count="1248">0</div>
-                <div class="kpi-lbl">Students</div>
-                <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 32 this term</div>
+          <div class="ew-main">
+            <header class="ew-top">
+              <div class="ew-title"><b>Dashboard</b><span>Home / Dashboard</span></div>
+              <div class="ew-search"><i class="fas fa-magnifying-glass"></i><span>Search student by name, admission no, phone...</span></div>
+              <div class="ew-right">
+                <span class="ew-ay"><i class="far fa-calendar"></i> 2026-27</span>
+                <span class="ew-bell"><i class="far fa-bell"></i><em data-dash-notif>3</em></span>
+                <span class="ew-tav">A</span>
               </div>
-              <div class="kpi">
-                <div class="kpi-ic ic-green"><i class="fas fa-calendar-check"></i></div>
-                <div class="kpi-num"><span data-dash-count="96.4" data-dec="1">0</span>%</div>
-                <div class="kpi-lbl">Present today</div>
-                <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 1.2% vs last week</div>
-              </div>
-              <div class="kpi">
-                <div class="kpi-ic ic-coral"><i class="fas fa-rupee-sign"></i></div>
-                <div class="kpi-num">₹<span data-dash-fees>0</span>L</div>
-                <div class="kpi-lbl">Fees collected</div>
-                <div class="kpi-bar"><span data-dash-feebar></span></div>
-              </div>
-              <div class="kpi">
-                <div class="kpi-ic ic-amber"><i class="fas fa-bus"></i></div>
-                <div class="kpi-num"><span data-dash-count="6">0</span>/6</div>
-                <div class="kpi-lbl">Buses on route</div>
-                <div class="kpi-trend"><span class="ping"></span> GPS live</div>
-              </div>
-            </div>
+            </header>
+            <div class="ew-toast" data-ew-toast></div>
 
-            <div class="dash-row">
-              <div class="dash-card dash-chart">
-                <div class="dc-head"><span>Fee collection</span><em>Jun – Mar</em></div>
-                <div class="bars" data-dash-bars>
-                  <div class="bar" style="--h:42%"><span>Jun</span></div>
-                  <div class="bar" style="--h:68%"><span>Jul</span></div>
-                  <div class="bar" style="--h:55%"><span>Aug</span></div>
-                  <div class="bar" style="--h:74%"><span>Sep</span></div>
-                  <div class="bar" style="--h:61%"><span>Oct</span></div>
-                  <div class="bar" style="--h:86%"><span>Nov</span></div>
-                  <div class="bar" style="--h:70%"><span>Dec</span></div>
-                  <div class="bar hot" style="--h:94%"><span>Jan</span></div>
-                  <div class="bar" style="--h:64%"><span>Feb</span></div>
-                  <div class="bar" style="--h:80%"><span>Mar</span></div>
+            <div class="ew-content" data-ew-scroll>
+              <div class="ew-inner" data-ew-inner>
+                <section class="ew-hero">
+                  <div class="ew-hero-top">
+                    <div class="ew-hero-copy">
+                      <div class="ew-eyebrow"><i class="far fa-calendar"></i> <span data-dash-date>Thursday, 17 December 2026</span></div>
+                      <div class="ew-htitle"><span data-ew-greet>Good morning</span>, Admin</div>
+                      <div class="ew-hsub" data-ew="sub">1,203 of 1,234 students marked so far are present (97%) · ₹1,24,500 fees collected today · 4 things need your attention.</div>
+                    </div>
+                    <div class="ew-aside">
+                      <span class="ew-chip"><i class="fas fa-file-pen"></i> Annual Exam · in 12 days</span>
+                      <span class="ew-chip"><i class="fas fa-cake-candles"></i> 3 birthdays today</span>
+                      <span class="ew-chip"><i class="fas fa-sliders"></i> Customize</span>
+                    </div>
+                  </div>
+                  <div class="ew-hstats">
+                    <div><span><i class="fas fa-user-check"></i> Students present</span><b data-ew="pct">97%</b><small>▲ 2 pts vs yesterday</small></div>
+                    <div><span><i class="fas fa-briefcase"></i> Staff present</span><b>82 / 86</b><small>3 on leave</small></div>
+                    <div><span><i class="fas fa-indian-rupee-sign"></i> Collected today</span><b data-ew="today">₹1.24L</b><small>▲ 18% vs yesterday</small></div>
+                    <div><span><i class="fas fa-door-open"></i> Visitors today</span><b data-ew="visitors">7</b><small>Signed in at the gate</small></div>
+                  </div>
+                </section>
+
+                <div class="ew-grid ew-grid21">
+                  <div class="ew-card">
+                    <div class="ew-chead"><span class="ew-cic t-amber"><i class="far fa-bell"></i></span><div><b>Needs your attention</b><span>Waiting for someone to act today. Click one to open it.</span></div></div>
+                    <div class="ew-attn">
+                      <div class="t-amber" data-ew-item="att"><em data-ew="unmarked">14</em><div><b>students not marked today</b><span>Attendance has not been taken for them yet</span></div><i class="fas fa-arrow-right"></i></div>
+                      <div class="t-violet" data-ew-item="leave"><em data-ew="leave">3</em><div><b>leave requests waiting</b><span>Approve or reject them</span></div><i class="fas fa-arrow-right"></i></div>
+                      <div class="t-rose" data-ew-item="due"><em data-ew="due">186</em><div><b>students with fees due</b><span data-ew="duehint">₹13.71L still to collect</span></div><i class="fas fa-arrow-right"></i></div>
+                      <div class="t-sky" data-ew-item="edit"><em>2</em><div><b>profile changes to review</b><span>Parents / staff asked to correct details</span></div><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                  </div>
+                  <div class="ew-card">
+                    <div class="ew-chead"><span class="ew-cic t-violet"><i class="fas fa-wand-magic-sparkles"></i></span><div><b>Quick actions</b><span>Everyday tasks, one click away.</span></div></div>
+                    <div class="ew-quick">
+                      <span class="t-indigo"><i class="fas fa-user-plus"></i>New admission</span>
+                      <span class="t-emerald"><i class="fas fa-wallet"></i>Collect fee</span>
+                      <span class="t-amber"><i class="fas fa-clipboard-check"></i>Mark attendance</span>
+                      <span class="t-rose"><i class="fas fa-receipt"></i>Due report</span>
+                      <span class="t-violet"><i class="fas fa-bullhorn"></i>Announce</span>
+                      <span class="t-pink"><i class="fas fa-file-pen"></i>Exam schedule</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ew-sect"><i class="fas fa-school"></i> School at a glance</div>
+                <div class="ew-kpis">
+                  <div class="ew-kpi t-indigo"><div class="ew-ktop"><span><i class="fas fa-users"></i></span>Students</div><b data-dash-count="1248">1,248</b><div class="ew-kfoot"><em class="up">▲ 4%</em> admissions vs last month</div></div>
+                  <div class="ew-kpi t-rose"><div class="ew-ktop"><span><i class="fas fa-wallet"></i></span>Fees still to collect</div><b data-ew="duekpi">₹13.71L</b><i class="ew-bar"><s style="--w:78%"></s></i><div class="ew-kfoot">186 students · 78% collected</div></div>
+                  <div class="ew-kpi t-violet"><div class="ew-ktop"><span><i class="fas fa-briefcase"></i></span>Staff</div><b data-dash-count="86">86</b><i class="ew-bar"><s style="--w:95%"></s></i><div class="ew-kfoot">82 present · 3 on leave today</div></div>
+                  <div class="ew-kpi t-sky"><div class="ew-ktop"><span><i class="fas fa-layer-group"></i></span>Classes · sections</div><b>40 · 52</b><div class="ew-kfoot">Biggest class: Grade 1 (46)</div></div>
+                </div>
+
+                <div class="ew-grid ew-grid2">
+                  <div class="ew-card">
+                    <div class="ew-chead"><span class="ew-cic t-emerald"><i class="fas fa-user-check"></i></span><div><b>Attendance today</b><span data-ew="attsub">1,234 of 1,248 students marked so far</span></div><div class="ew-seg"><s class="on">Students</s><s>Staff</s></div></div>
+                    <div class="ew-ringrow">
+                      <div class="ew-ring t-emerald"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="f" data-ew-ring="97"/></svg><div><b data-ew="ringpct">97%</b><span>present</span></div></div>
+                      <div class="ew-meters">
+                        <div class="t-emerald" style="--w:95.3%"><span><i></i>Present</span><b data-ew="m-present">1,189 <small>/ 1,248</small></b></div>
+                        <div class="t-rose" style="--w:2.1%"><span><i></i>Absent</span><b>26 <small>/ 1,248</small></b></div>
+                        <div class="t-amber" style="--w:0.7%"><span><i></i>Late</span><b>9 <small>/ 1,248</small></b></div>
+                        <div class="t-slate" style="--w:1.1%" data-ew-mrow="none"><span><i></i>Not marked yet</span><b data-ew="m-none">14 <small>/ 1,248</small></b></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ew-card">
+                    <div class="ew-chead"><span class="ew-cic t-indigo"><i class="fas fa-wallet"></i></span><div><b>School fees this year</b><span>How much of this year's school fees has come in.</span></div></div>
+                    <div class="ew-ringrow">
+                      <div class="ew-ring t-indigo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="f" data-ew-ring="78"/></svg><div><b>78%</b><span>collected</span></div></div>
+                      <div class="ew-meters">
+                        <div class="t-emerald" style="--w:78%"><span><i></i>Collected</span><b data-ew="collected">₹48.62L <small>of ₹62.33L</small></b></div>
+                        <div class="t-rose" style="--w:22%"><span><i></i>Still due</span><b data-ew="stilldue">₹13.71L</b></div>
+                        <div class="t-amber" style="--w:3%"><span><i></i>Concession given</span><b>₹1.90L</b></div>
+                      </div>
+                    </div>
+                    <div class="ew-mini"><div><span>Today</span><b data-ew="mini-today">₹1,24,500</b></div><div><span>This week</span><b data-ew="mini-week">₹6,82,300</b></div><div><span>This month</span><b data-ew="mini-month">₹18,60,400</b></div></div>
+                  </div>
                 </div>
               </div>
-              <div class="dash-card dash-ring-card">
-                <div class="dc-head"><span>Attendance</span><em>Today</em></div>
-                <div class="ring-wrap">
-                  <svg viewBox="0 0 120 120" class="ring">
-                    <circle cx="60" cy="60" r="50" class="ring-bg"/>
-                    <circle cx="60" cy="60" r="50" class="ring-fg" data-dash-ring/>
-                  </svg>
-                  <div class="ring-val"><b data-dash-count="1203">0</b><span>of 1,248</span></div>
-                </div>
-                <div class="ring-legend">
-                  <span><i class="lg-g"></i>Present</span>
-                  <span><i class="lg-c"></i>Absent 31</span>
-                  <span><i class="lg-a"></i>Leave 14</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="dash-card dash-feed">
-              <div class="dc-head"><span>Live activity</span><em class="feed-live"><span></span>updating</em></div>
-              <ul data-dash-feed></ul>
             </div>
           </div>
         </div>
@@ -259,7 +289,6 @@
 
       <!-- floating notification chips -->
       <div class="dash-float df-1"><div class="df-ic ic-green"><i class="fab fa-whatsapp"></i></div><div><b>Receipt sent</b><span>₹12,500 · Class 7 B</span></div></div>
-      <div class="dash-float df-2"><div class="df-ic ic-amber"><i class="fas fa-bus"></i></div><div><b>Bus 3 · 4 min away</b><span>Parents notified</span></div></div>
       <div class="dash-float df-3"><div class="df-ic ic-blue"><i class="fas fa-check"></i></div><div><b>Report cards</b><span>Published to parents</span></div></div>
       </div>
     </div>

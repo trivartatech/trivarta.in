@@ -56,74 +56,117 @@
     if (!dash || !stage) return;
     var tilt = $('.dash-tilt', stage);
 
+    /* ---- replica of the School's 1 web dashboard: live sample data ---- */
+    var now = new Date(), hr = now.getHours();
     var dateEl = $('[data-dash-date]', dash);
-    if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+    if (dateEl) dateEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    var greetEl = $('[data-ew-greet]', dash);
+    if (greetEl) greetEl.textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
 
-    var feesEl = $('[data-dash-fees]', dash);
-    var feeBar = $('[data-dash-feebar]', dash);
-    var feeKpi = feesEl ? feesEl.closest('.kpi') : null;
     var notifEl = $('[data-dash-notif]', dash);
-    var ring = $('[data-dash-ring]', dash);
-    var feed = $('[data-dash-feed]', dash);
-    var FEE_TARGET = 62.3;
-    var fees = 48.6;
+    var toastEl = $('[data-ew-toast]', dash);
+    var scroller = $('[data-ew-scroll]', dash);
+    function ew(k) { return $('[data-ew="' + k + '"]', dash); }
+    function setTxt(k, v) { var el = ew(k); if (el) el.innerHTML = v; }
+    function lakh(v) { return '₹' + (v / 1e5).toFixed(2) + 'L'; }
+    function rupees(v) { return '₹' + inr(v); }
+    function flash(el) { if (!el) return; el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 900); }
 
-    function setFees(v) {
-      if (feesEl) feesEl.textContent = v.toFixed(1);
-      if (feeBar) feeBar.style.width = Math.min(100, v / FEE_TARGET * 100) + '%';
+    var S = { present: 1189, late: 9, half: 5, total: 1248, unmarked: 14, today: 124500, week: 682300, month: 1860400,
+              collected: 4862000, due: 1371000, dueCount: 186, visitors: 7, leave: 3 };
+    function attPct() { var marked = S.total - S.unmarked; return Math.round((S.present + S.late + S.half) / Math.max(1, marked - 0) * 100); }
+    function render() {
+      var marked = S.total - S.unmarked, inn = S.present + S.late + S.half, pct = attPct();
+      var need = [S.unmarked, S.leave, S.dueCount, 2].filter(function (n) { return n > 0; }).length;
+      setTxt('pct', pct + '%'); setTxt('ringpct', pct + '%');
+      setTxt('today', lakh(S.today)); setTxt('visitors', S.visitors);
+      setTxt('unmarked', S.unmarked); setTxt('leave', S.leave); setTxt('due', S.dueCount);
+      setTxt('duehint', lakh(S.due) + ' still to collect'); setTxt('duekpi', lakh(S.due)); setTxt('stilldue', lakh(S.due));
+      setTxt('collected', lakh(S.collected) + ' <small>of ₹62.33L</small>');
+      setTxt('mini-today', rupees(S.today)); setTxt('mini-week', rupees(S.week)); setTxt('mini-month', rupees(S.month));
+      setTxt('attsub', inr(marked) + ' of ' + inr(S.total) + ' students marked so far');
+      setTxt('m-present', inr(S.present) + ' <small>/ ' + inr(S.total) + '</small>');
+      setTxt('m-none', S.unmarked + ' <small>/ ' + inr(S.total) + '</small>');
+      var pRow = ew('m-present'), nRow = $('[data-ew-mrow="none"]', dash);
+      if (pRow) pRow.parentElement.style.setProperty('--w', (S.present / S.total * 100).toFixed(1) + '%');
+      if (nRow) nRow.style.setProperty('--w', (S.unmarked / S.total * 100).toFixed(1) + '%');
+      var attItem = $('[data-ew-item="att"]', dash);
+      if (attItem) attItem.classList.toggle('done', !S.unmarked);
+      setTxt('sub', inr(inn) + ' of ' + inr(marked) + ' students marked so far are present (' + pct + '%) · ' + rupees(S.today) +
+        ' fees collected today · ' + (need ? need + ' things need your attention.' : 'nothing needs your attention.'));
+    }
+    function setRing(el, pct) { if (el) el.style.strokeDashoffset = String(314.16 * (1 - pct / 100)); }
+
+    var toastT;
+    function toast(tone, icon, title, text) {
+      if (!toastEl) return;
+      toastEl.className = 'ew-toast t-' + tone;
+      toastEl.innerHTML = '<i class="fas ' + icon + '"></i><div><b>' + title + '</b><span>' + text + '</span></div>';
+      void toastEl.offsetWidth; toastEl.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2300);
+    }
+    function navPing(key) {
+      var a = $('[data-ew-nav="' + key + '"]', dash); if (!a) return;
+      a.classList.add('ping'); setTimeout(function () { a.classList.remove('ping'); }, 1100);
+    }
+    function bell() {
+      if (!notifEl) return;
+      notifEl.textContent = String(parseInt(notifEl.textContent, 10) + 1);
+      notifEl.classList.remove('bump'); void notifEl.offsetWidth; notifEl.classList.add('bump');
     }
 
-    var FEED = [
-      { ic: 'fas fa-rupee-sign', c: 'ic-coral', t: '<b>₹12,500</b> fee received · Class 7 B', fee: 0.125 },
-      { ic: 'fab fa-whatsapp', c: 'ic-green', t: 'Daily report sent to <b>1,186</b> parents' },
-      { ic: 'fas fa-bus', c: 'ic-amber', t: 'Bus 3 reached school · <b>42</b> students' },
-      { ic: 'fas fa-user-check', c: 'ic-blue', t: 'Attendance marked · Class 5 A <b>34/35</b>' },
-      { ic: 'fas fa-rupee-sign', c: 'ic-coral', t: '<b>₹8,200</b> fee received · Class 3 A', fee: 0.082 },
-      { ic: 'fas fa-user-plus', c: 'ic-blue', t: 'New admission · <b>Class 1</b>' },
-      { ic: 'fas fa-file-alt', c: 'ic-green', t: 'Report cards published · <b>Class 10</b>' },
-      { ic: 'fas fa-rupee-sign', c: 'ic-coral', t: '<b>₹15,000</b> fee received · Class 9 C', fee: 0.15 },
-      { ic: 'fas fa-calendar-alt', c: 'ic-amber', t: 'PTM scheduled · <b>Saturday, 10 AM</b>' },
-      { ic: 'fas fa-id-card', c: 'ic-blue', t: 'Gate pass issued · <b>Class 8 B</b>' }
-    ];
-    var feedIdx = 0;
-
-    function clock(minsAgo) {
-      var d = new Date(Date.now() - minsAgo * 60000);
-      return d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+    var FEES = [[12500, 'Grade 9 B'], [8200, 'Grade 3 A'], [15000, 'Grade 10 C'], [6400, 'UKG B'], [9800, 'Grade 6 A']];
+    var CLASSES = [['Grade 3 A', 6, 0], ['Grade 8 B', 5, 1], ['UKG A', 3, 0]];
+    var fi = 0, ci = 0, step = 0;
+    function feeEvent() {
+      var f = FEES[fi++ % FEES.length], from = S.today;
+      S.week += f[0]; S.month += f[0]; S.collected += f[0];
+      S.due = Math.max(900000, S.due - f[0]);
+      if (S.dueCount > 150) S.dueCount--;
+      tween(from, from + f[0], 700, function (v) { S.today = v; setTxt('today', lakh(v)); setTxt('mini-today', rupees(v)); });
+      S.today = from + f[0];
+      render(); S.today = from; /* the tween finishes the count-up */
+      flash(ew('today') && ew('today').parentElement); flash($('[data-ew-item="due"]', dash));
+      navPing('fee');
+      toast('emerald', 'fa-wallet', 'Fee received · ' + rupees(f[0]), f[1] + ' · receipt sent on WhatsApp');
     }
-    function feedItem(item, minsAgo, isNew) {
-      var li = document.createElement('li');
-      if (isNew) li.className = 'new';
-      li.innerHTML = '<span class="df-ic ' + item.c + '"><i class="' + item.ic + '"></i></span>' +
-        '<p>' + item.t + '</p><time>' + (minsAgo === 0 ? 'just now' : clock(minsAgo)) + '</time>';
-      return li;
+    function attEvent() {
+      if (!S.unmarked) { visitorEvent(); return; }
+      var c = CLASSES[ci++ % CLASSES.length], n = Math.min(S.unmarked, c[1] + c[2]);
+      S.unmarked -= n; S.present += n - c[2];
+      render(); setRing($('[data-ew-ring="97"]', dash), attPct());
+      flash($('[data-ew-item="att"]', dash)); flash(ew('pct') && ew('pct').parentElement);
+      navPing('att');
+      toast('amber', 'fa-clipboard-check', 'Attendance marked · ' + c[0], n + ' students' + (c[2] ? ' · ' + c[2] + ' absent, parent alerted' : ' · all present'));
     }
-    /* starting state: three earlier events */
-    if (feed) {
-      [6, 9, 3].forEach(function (k, i) { feed.appendChild(feedItem(FEED[k], [2, 5, 11][i], false)); });
+    function visitorEvent() {
+      S.visitors++; render(); flash(ew('visitors') && ew('visitors').parentElement); navPing('front');
+      toast('sky', 'fa-door-open', 'Visitor signed in', 'Parent meeting · Grade 6 C');
     }
-
-    function pushFeed() {
-      if (!feed) return;
-      var item = FEED[feedIdx++ % FEED.length];
-      /* the previous "just now" gets its real time */
-      var prevTime = feed.querySelector('li time');
-      if (prevTime && prevTime.textContent === 'just now') prevTime.textContent = clock(0);
-      feed.insertBefore(feedItem(item, 0, true), feed.firstChild);
-      while (feed.children.length > 3) feed.removeChild(feed.lastChild);
-      if (notifEl) {
-        notifEl.textContent = String(parseInt(notifEl.textContent, 10) + 1);
-        notifEl.classList.remove('bump'); void notifEl.offsetWidth; notifEl.classList.add('bump');
+    function leaveEvent() {
+      S.leave++; render(); flash($('[data-ew-item="leave"]', dash));
+      toast('violet', 'fa-file-lines', 'Leave request', 'Staff · 2 days · waiting for approval');
+    }
+    var EVENTS = [feeEvent, attEvent, visitorEvent, feeEvent, attEvent, leaveEvent, feeEvent, attEvent];
+    function nextEvent() {
+      EVENTS[step++ % EVENTS.length]();
+      bell();
+      if (step % EVENTS.length === 0) { /* start the day over so the numbers stay believable */
+        S.unmarked = 14; S.present = 1189; S.visitors = 7; S.leave = 3; render();
+        setRing($('[data-ew-ring="97"]', dash), attPct());
       }
-      if (item.fee) {
-        var from = fees;
-        fees = Math.min(FEE_TARGET, fees + item.fee);
-        tween(from, fees, 700, setFees);
-        if (feeKpi) {
-          feeKpi.classList.add('flash');
-          setTimeout(function () { feeKpi.classList.remove('flash'); }, 900);
-        }
-      }
+    }
+
+    /* the screen scrolls through the dashboard like someone reading it */
+    var scrollT = 0;
+    function autoScroll(dt) {
+      if (!scroller || REDUCED) return;
+      scrollT = (scrollT + dt) % 20000;
+      var sect = $('.ew-sect', dash), max = scroller.scrollHeight - scroller.clientHeight;
+      var target = scrollT < 6500 ? 0 : scrollT < 12500 ? Math.min(max, sect ? sect.offsetTop - 12 : max / 2) : max;
+      if (scrollT >= 18000) target = 0;
+      if (Math.abs(scroller.scrollTop - target) > 2 && scroller._to !== target) { scroller._to = target; scroller.scrollTo({ top: target, behavior: 'smooth' }); }
     }
 
     var vis = trackVisible(dash);
@@ -131,17 +174,17 @@
       dash.classList.add('on');
       $$('[data-dash-count]', dash).forEach(function (el) {
         var target = parseFloat(el.getAttribute('data-dash-count'));
-        var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
-        tween(0, target, 1600, function (v) {
-          el.textContent = dec ? v.toFixed(dec) : inr(v);
-        });
+        tween(0, target, 1600, function (v) { el.textContent = inr(v); });
       });
-      tween(0, fees, 1600, setFees);
-      if (ring) setTimeout(function () { ring.style.strokeDashoffset = String(314.16 * (1 - 1203 / 1248)); }, 60);
+      render();
+      setTimeout(function () { $$('[data-ew-ring]', dash).forEach(function (r) { setRing(r, +r.getAttribute('data-ew-ring')); }); }, 80);
       if (!REDUCED) {
-        setInterval(function () {
-          if (vis.on && !document.hidden) pushFeed();
-        }, 2800);
+        setInterval(function () { if (vis.on && !document.hidden) nextEvent(); }, 3200);
+        var last = null;
+        (function frame(ts) {
+          if (last !== null && vis.on && !document.hidden) autoScroll(Math.min(ts - last, 100));
+          last = ts; requestAnimationFrame(frame);
+        })(performance.now());
       }
     }, 0.15);
 
