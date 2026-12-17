@@ -406,4 +406,173 @@
       });
     }
   })();
+
+  /* ── 6. Schools One ERP app (interactive phone) ──────── */
+  (function () {
+    var phone = $('#s1App');
+    if (!phone) return;
+    var section = phone.closest('section');
+    var steps = $$('.app-step', section);
+    var views = $$('.s1-view', phone);
+    var drawer = $('.s1-drawer', phone);
+    var navBtns = $$('.s1-nav [data-app-go]', phone);
+    var toastEl = $('[data-s1-toast]', phone);
+    var badge = $('[data-s1-badge]', phone);
+    var list = $('[data-s1-students]', phone);
+
+    /* status bar clock + today's date */
+    var clockEl = $('[data-s1-clock]', phone);
+    function tick() { if (clockEl) clockEl.textContent = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).replace(/\s?[ap]m/i, ''); }
+    tick(); setInterval(tick, 30000);
+    var dateEl = $('[data-s1-date]', phone);
+    if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    /* student list (sample data) */
+    var STUDENTS = [
+      ['Aarav Sharma', 'AS', 'TRVADM136'], ['Diya Kulkarni', 'DK', 'TRVADM146'], ['Rohan Mehta', 'RM', 'TRVADM139'],
+      ['Nisha Patil', 'NP', 'TRVADM137'], ['Kiran Rao', 'KR', 'TRVADM141']
+    ];
+    var LABEL = { p: 'Present', a: 'Absent', l: 'Late' };
+    var START = ['p', 'a', 'l', 'p', 'p'];
+    STUDENTS.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 's1-stu';
+      b.innerHTML = '<span class="s1-av">' + s[1] + '</span><span><b>' + s[0] + '</b><span>Grade VII Batch II</span><span class="s1-st"></span></span><span class="s1-id">' + s[2] + '</span>';
+      list.appendChild(b);
+    });
+    var rows = $$('.s1-stu', phone);
+    function setSt(row, st) {
+      row.setAttribute('data-st', st);
+      $('.s1-st', row).textContent = LABEL[st];
+      row.classList.remove('pulse'); void row.offsetWidth; row.classList.add('pulse');
+    }
+    function resetAtt() { rows.forEach(function (r, i) { setSt(r, START[i]); r.classList.remove('pulse'); }); }
+    function cycle(i) { var r = rows[i]; var nx = { p: 'a', a: 'l', l: 'p' }[r.getAttribute('data-st')]; setSt(r, nx); }
+    function markAll(st) { rows.forEach(function (r, i) { setTimeout(function () { setSt(r, st); }, i * 90); }); }
+    resetAtt();
+
+    var toastT;
+    function toast(msg) {
+      toastEl.innerHTML = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+    }
+    function bumpBadge() { badge.textContent = String(parseInt(badge.textContent, 10) + 1); }
+    function submit() {
+      var a = rows.filter(function (r) { return r.getAttribute('data-st') === 'a'; }).length;
+      toast('<i class="fas fa-check-circle"></i> Attendance saved' + (a ? ' · ' + a + ' absent alert' + (a > 1 ? 's' : '') + ' sent' : ''));
+      bumpBadge();
+    }
+
+    /* dashboard tabs */
+    var tabs = $$('[data-s1-tab]', phone);
+    function tab(key) {
+      tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-s1-tab') === key); });
+      $$('[data-s1-panel]', phone).forEach(function (p) { p.hidden = p.getAttribute('data-s1-panel') !== key; });
+    }
+
+    /* navigation between screens */
+    var current = 'home';
+    function go(name) {
+      current = name;
+      var base = name === 'menu' ? 'home' : name;
+      views.forEach(function (v) { v.classList.toggle('active', v.getAttribute('data-view') === base); });
+      drawer.classList.toggle('active', name === 'menu');
+      drawer.setAttribute('aria-hidden', name === 'menu' ? 'false' : 'true');
+      navBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-app-go') === base); });
+      steps.forEach(function (s) {
+        var on = s.getAttribute('data-app-go') === name;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-selected', on ? 'true' : 'false');
+        s.style.setProperty('--p', on && !auto ? 1 : 0);
+      });
+      /* phones: keep the active step visible in its scrolling strip (never scrolls the page) */
+      var strip = steps.length ? steps[0].parentElement : null;
+      var act = steps.filter(function (s) { return s.classList.contains('active'); })[0];
+      if (strip && act && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: act.offsetLeft - (strip.clientWidth - act.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    }
+
+    /* guided tour: plays until the visitor takes over */
+    var ORDER = ['home', 'menu', 'attendance', 'schedule'];
+    var CH = {
+      home: { dur: 7000, enter: function () { tab('att'); }, acts: [[2300, function () { tab('fee'); }], [4600, function () { tab('svc'); }]] },
+      menu: { dur: 3600, acts: [] },
+      attendance: { dur: 7000, enter: resetAtt, acts: [
+        [1300, function () { cycle(1); }], [2500, function () { cycle(2); }],
+        [3700, function () { markAll('p'); }], [5000, function () { submit(); }]] },
+      schedule: { dur: 4600, acts: [] }
+    };
+    var auto = !REDUCED, chIdx = 0, elapsed = 0, fired = 0, hover = false;
+    var vis = trackVisible(section);
+
+    function startChapter(i) {
+      chIdx = i % ORDER.length; elapsed = 0; fired = 0;
+      var ch = CH[ORDER[chIdx]];
+      go(ORDER[chIdx]);
+      if (ch.enter) ch.enter();
+    }
+    function stopAuto() {
+      if (!auto) return;
+      auto = false;
+      steps.forEach(function (s) { s.style.setProperty('--p', s.classList.contains('active') ? 1 : 0); });
+    }
+    var last = null;
+    function loop(ts) {
+      if (!auto) return;
+      if (last === null) last = ts;
+      var dt = Math.min(ts - last, 100); last = ts;
+      if (!hover && vis.on && !document.hidden) {
+        elapsed += dt;
+        var ch = CH[ORDER[chIdx]];
+        while (fired < ch.acts.length && elapsed >= ch.acts[fired][0]) { ch.acts[fired][1](); fired++; }
+        var active = steps[chIdx];
+        if (active) active.style.setProperty('--p', Math.min(1, elapsed / ch.dur).toFixed(4));
+        if (elapsed >= ch.dur) startChapter(chIdx + 1);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    /* visitor interaction */
+    phone.addEventListener('mouseenter', function () { hover = true; });
+    phone.addEventListener('mouseleave', function () { hover = false; });
+    phone.addEventListener('click', function (e) {
+      var t = e.target.closest('button, li, .s1-scrim');
+      if (!t) return;
+      stopAuto();
+      if (t.hasAttribute('data-app-go')) {
+        var to = t.getAttribute('data-app-go'), from = current;
+        go(to);
+        if (to === 'attendance' && from !== 'attendance') resetAtt();
+        return;
+      }
+      if (t.hasAttribute('data-s1-tab')) { tab(t.getAttribute('data-s1-tab')); return; }
+      if (t.classList.contains('s1-stu')) { cycle(rows.indexOf(t)); return; }
+      if (t.classList.contains('s1-allp')) { markAll('p'); return; }
+      if (t.classList.contains('s1-alla')) { markAll('a'); return; }
+      if (t.classList.contains('s1-notify')) { toast('<i class="fas fa-bell"></i> Notification sent to 5 parents'); bumpBadge(); return; }
+      if (t.classList.contains('s1-submit')) { submit(); return; }
+      if (t.classList.contains('s1-fab')) { toast('<i class="fas fa-plus-circle"></i> Quick add: student, fee, notice…'); return; }
+    });
+    steps.forEach(function (s) {
+      s.addEventListener('click', function () {
+        stopAuto();
+        var name = s.getAttribute('data-app-go');
+        go(name);
+        if (name === 'home') tab('att');
+        if (name === 'attendance') resetAtt();
+      });
+    });
+
+    /* tiles count up the first time the app scrolls into view */
+    whenVisible(phone, function () {
+      $$('[data-s1-count]', phone).forEach(function (el) {
+        tween(0, +el.getAttribute('data-s1-count'), 1400, function (v) { el.textContent = Math.round(v); });
+      });
+      startChapter(0);
+      if (auto) requestAnimationFrame(loop);
+    }, 0.3);
+  })();
 })();
