@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=10"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=11"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
   <script src="assets/js/main.js?v=10" defer></script>
-  <script src="assets/js/widgets.js?v=2" defer></script>
+  <script src="assets/js/widgets.js?v=3" defer></script>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://trivarta.in/"/>
   <meta property="og:title" content="Trivarta Tech — School ERP, EdTech & Digital Solutions"/>
@@ -587,157 +587,218 @@
   </div>
 </section>
 
-<!-- ═══════════ SCHOOLS ONE ERP — MOBILE APP WIDGET ═══════════ -->
+<!-- ═══════════ SCHOOLS ONE ERP — MOBILE APP WIDGET (matches the real admin app) ═══════════ -->
 <section class="section app-sec">
   <div class="container">
     <div class="app-wrap">
       <div class="app-copy reveal-l">
         <div class="section-tag"><i class="fas fa-mobile-alt"></i> Schools One ERP App</div>
         <h2>Your Whole School,<br><span class="gradient-text">In Your Pocket</span></h2>
-        <p>This is the real Schools One ERP app your principal, office staff and teachers use every day. Tap around — it works just like the app.</p>
+        <p>The same app your principal, office staff and teachers use every day: same screens, sample data. Tap around and it works like the real thing.</p>
 
         <div class="app-steps" role="tablist" aria-label="App screens">
           <button class="app-step active" type="button" role="tab" aria-selected="true" data-app-go="home">
-            <i class="fas fa-th-large"></i><span><b>Dashboard</b><em>Students, staff, attendance, fees and services at a glance</em></span><s class="app-step-bar"></s>
+            <i class="fas fa-table-cells-large"></i><span><b>Today at a glance</b><em>Attendance, staff, fees and quick actions on one screen</em></span><s class="app-step-bar"></s>
           </button>
           <button class="app-step" type="button" role="tab" aria-selected="false" data-app-go="menu">
-            <i class="fas fa-bars"></i><span><b>Every module, one menu</b><em>Academic, reception, exams, communication and more</em></span><s class="app-step-bar"></s>
+            <i class="fas fa-bars"></i><span><b>Every module, one menu</b><em>Academics, exams, finance, front office, transport and more</em></span><s class="app-step-bar"></s>
           </button>
           <button class="app-step" type="button" role="tab" aria-selected="false" data-app-go="attendance">
-            <i class="fas fa-user-check"></i><span><b>Mark attendance</b><em>Present, absent or late in one tap — parents notified</em></span><s class="app-step-bar"></s>
+            <i class="fas fa-square-check"></i><span><b>Mark attendance</b><em>Tap to mark, one tap for the whole class, parents notified</em></span><s class="app-step-bar"></s>
           </button>
-          <button class="app-step" type="button" role="tab" aria-selected="false" data-app-go="schedule">
-            <i class="fas fa-calendar-alt"></i><span><b>Exam schedule</b><em>Every exam, every class, always up to date</em></span><s class="app-step-bar"></s>
+          <button class="app-step" type="button" role="tab" aria-selected="false" data-app-go="notifications">
+            <i class="fas fa-bell"></i><span><b>Live notifications</b><em>Fees, gate passes, buses and enquiries as they happen</em></span><s class="app-step-bar"></s>
           </button>
         </div>
 
         <div class="app-badges">
           <span><i class="fab fa-android"></i> Android app</span>
-          <span><i class="fas fa-bell"></i> Push notifications</span>
+          <span><i class="fas fa-moon"></i> Light &amp; dark mode</span>
           <span><i class="fas fa-user-shield"></i> Role-based access</span>
         </div>
       </div>
 
       <div class="app-stage reveal-r">
         <div class="app-halo"></div>
-        <div class="s1-phone" id="s1App" aria-label="Interactive preview of the Schools One ERP mobile app">
+        <div class="s1-phone" id="s1App" aria-label="Interactive preview of the Schools One ERP mobile app (sample data)">
           <div class="s1-notch"></div>
           <div class="s1-screen">
-            <div class="s1-status"><span data-s1-clock>9:41</span><span><i class="fas fa-wifi"></i> <i class="fas fa-signal"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+            <div class="s1-status"><span data-s1-clock>9:41</span><span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+            <div class="s1-header">
+              <button type="button" class="s1-hbtn" data-app-go="menu" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+              <b data-s1-title>Dashboard</b>
+            </div>
 
-            <!-- HOME / DASHBOARD -->
+            <!-- ── DASHBOARD ── -->
             <div class="s1-view active" data-view="home">
-              <div class="s1-top">
-                <button type="button" class="s1-ic" data-app-go="menu" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-                <div class="s1-school"><b>Trivarta Demo School</b><span>2026-2027</span></div>
-                <button type="button" class="s1-ic" aria-label="Settings"><i class="fas fa-cog"></i></button>
-              </div>
-              <div class="s1-scroll">
-                <div class="s1-notice">Version 5.1 released with new features — Multi-level Approval module, Mobile Push Notification, Multi Instalment Fee Payment and lot more.</div>
-                <div class="s1-tiles">
-                  <div class="s1-tile"><span>Student</span><b data-s1-count="1248">0</b></div>
-                  <div class="s1-tile"><span>Employee</span><b data-s1-count="86">0</b></div>
+              <div class="s1-scroll" data-lenis-prevent>
+                <div class="s1-hero">
+                  <span class="s1-band"></span><span class="s1-blob b1"></span><span class="s1-blob b2"></span><span class="s1-blob b3"></span>
+                  <div class="s1-hero-row">
+                    <div>
+                      <div class="s1-greet"><i class="fas fa-sun"></i> <span data-s1-greet>Good morning</span></div>
+                      <div class="s1-name">Hi, Principal</div>
+                      <div class="s1-sub">Trivarta Demo School</div>
+                    </div>
+                    <div class="s1-ring s1-ring-light" data-ring="97" data-size="62" style="--rc:#fff"><b>97%</b><small>present</small></div>
+                  </div>
+                  <div class="s1-chips">
+                    <span><i class="far fa-calendar"></i> <span data-s1-today>Thu, 17 Dec</span></span>
+                    <span><i class="fas fa-shield-halved"></i> Principal</span>
+                    <span><i class="fas fa-check-double"></i> 38 of 40 classes marked</span>
+                    <span class="warn"><i class="fas fa-circle-exclamation"></i> 14 students not marked</span>
+                  </div>
                 </div>
-                <div class="s1-tabs" role="tablist">
-                  <button type="button" class="on" data-s1-tab="att">Attendance</button>
-                  <button type="button" data-s1-tab="fee">Fee</button>
-                  <button type="button" data-s1-tab="svc">Service</button>
-                </div>
-                <div class="s1-card" data-s1-panel="att">
-                  <h5>Attendance Summary</h5>
-                  <div class="s1-row" data-c="g" style="--v:96.4%"><span>Present</span><em>96.40% <b>1203 / 1248</b></em><i></i></div>
-                  <div class="s1-row" data-c="r" style="--v:2.48%"><span>Absent</span><em>2.48% <b>31 / 1248</b></em><i></i></div>
-                  <div class="s1-row" data-c="y" style="--v:0.72%"><span>Late</span><em>0.72% <b>9 / 1248</b></em><i></i></div>
-                  <div class="s1-row" data-c="b" style="--v:0.40%"><span>Half Day</span><em>0.40% <b>5 / 1248</b></em><i></i></div>
-                </div>
-                <div class="s1-card" data-s1-panel="fee" hidden>
-                  <h5>Fee Summary</h5>
-                  <div class="s1-row" data-c="g" style="--v:78%"><span>Collected</span><em>78.00% <b>₹48.6L</b></em><i></i></div>
-                  <div class="s1-row" data-c="r" style="--v:22%"><span>Pending</span><em>22.00% <b>₹13.7L</b></em><i></i></div>
-                  <div class="s1-row" data-c="b" style="--v:41%"><span>Paid online</span><em>41.00% <b>₹19.9L</b></em><i></i></div>
-                  <div class="s1-row" data-c="y" style="--v:6%"><span>Today</span><em><b>₹1.24L</b></em><i></i></div>
-                </div>
-                <div class="s1-card" data-s1-panel="svc" hidden>
-                  <h5>Service Summary</h5>
-                  <div class="s1-row" data-c="b" style="--v:51%"><span>Transport</span><em>51.00% <b>642 / 1248</b></em><i></i></div>
-                  <div class="s1-row" data-c="g" style="--v:9.6%"><span>Hostel</span><em>9.62% <b>120 / 1248</b></em><i></i></div>
-                  <div class="s1-row" data-c="y" style="--v:25%"><span>Library books issued</span><em><b>318</b></em><i></i></div>
-                  <div class="s1-row" data-c="r" style="--v:4%"><span>Gate passes today</span><em><b>14</b></em><i></i></div>
+
+                <div class="s1-body">
+                  <div class="s1-stats">
+                    <div class="s1-tile" style="--c:#1565C0"><div class="s1-tile-top"><i class="fas fa-users"></i><em class="fas fa-arrow-right"></em></div><b data-s1-count="1248">1,248</b><span>Students</span><small>40 classes · 52 sections</small></div>
+                    <div class="s1-tile" style="--c:#2E7D32"><div class="s1-tile-top"><i class="fas fa-chalkboard-user"></i><em class="fas fa-arrow-right"></em></div><b data-s1-count="86">86</b><span>Staff</span><small>Teaching + office</small></div>
+                    <div class="s1-tile" style="--c:#6A1B9A"><div class="s1-tile-top"><i class="fas fa-circle-check"></i><em class="fas fa-arrow-right"></em></div><b data-s1-count="1203">1,203</b><span>Present today</span><small>26 absent</small></div>
+                    <div class="s1-tile" style="--c:#E65100"><div class="s1-tile-top"><i class="fas fa-money-bill-wave"></i><em class="fas fa-arrow-right"></em></div><b>₹1.24L</b><span>Fee today</span><small>Month ₹18.6L</small></div>
+                  </div>
+
+                  <div class="s1-sec" style="--c:#2E7D32"><i class="fas fa-calendar-day"></i> Attendance today</div>
+                  <div class="s1-card">
+                    <div class="s1-seg" data-s1-seg>
+                      <button type="button" class="on" data-att="students"><i class="fas fa-users"></i> Students</button>
+                      <button type="button" data-att="staff"><i class="fas fa-briefcase"></i> Staff</button>
+                    </div>
+                    <div class="s1-att-head">
+                      <div class="s1-ring" data-ring="97" data-size="62" data-att-ring style="--rc:#2E7D32"><b>97%</b><small>present</small></div>
+                      <div>
+                        <div class="s1-big"><span data-att-v="in">1,203</span><small> / <span data-att-v="marked">1,234</span> marked</small></div>
+                        <div class="s1-muted"><span data-att-v="total">1,248</span> <span data-att-v="who">students</span> in all</div>
+                        <span class="s1-pill" data-att-pill><i class="fas fa-circle-exclamation"></i> <span data-att-v="pill">14 not marked yet</span></span>
+                      </div>
+                    </div>
+                    <div class="s1-cells">
+                      <div style="--c:#2E7D32"><span><i class="fas fa-circle-check"></i> Present</span><b data-att-c="present">1,189</b></div>
+                      <div style="--c:#E65100"><span><i class="fas fa-clock"></i> Late</span><b data-att-c="late">9</b></div>
+                      <div style="--c:#6A1B9A"><span><i class="fas fa-circle-half-stroke"></i> Half day</span><b data-att-c="half">5</b></div>
+                      <div style="--c:#C62828"><span><i class="fas fa-circle-xmark"></i> Absent</span><b data-att-c="absent">26</b></div>
+                      <div style="--c:#1565C0"><span><i class="fas fa-plane"></i> Leave</span><b data-att-c="leave">5</b></div>
+                      <div style="--c:#78909C"><span><i class="fas fa-hourglass-half"></i> Unmarked</span><b data-att-c="none">14</b></div>
+                    </div>
+                  </div>
+
+                  <div class="s1-sec" style="--c:#1565C0"><i class="fas fa-bolt"></i> Quick actions</div>
+                  <div class="s1-card s1-quick">
+                    <button type="button" style="--c:#1565C0" data-s1-qa="New admission form opened"><i class="fas fa-user-plus"></i><span>New Admission</span></button>
+                    <button type="button" style="--c:#2E7D32" data-s1-qa="Fee counter opened"><i class="fas fa-credit-card"></i><span>Collect Fee</span></button>
+                    <button type="button" style="--c:#6A1B9A" data-app-go="attendance"><i class="fas fa-square-check"></i><span>Attendance</span></button>
+                    <button type="button" style="--c:#C62828" data-s1-qa="Due report: ₹13.7L pending"><i class="fas fa-receipt"></i><span>Due Report</span></button>
+                    <button type="button" style="--c:#E65100" data-s1-qa="Announcement composer opened"><i class="fas fa-bullhorn"></i><span>Announce</span></button>
+                    <button type="button" style="--c:#37474F" data-s1-qa="3 gate passes to approve"><i class="fas fa-person-walking"></i><span>Gate Passes</span></button>
+                    <button type="button" style="--c:#00695C" data-s1-qa="6 buses on route right now"><i class="fas fa-bus"></i><span>Bus Tracking</span></button>
+                    <button type="button" style="--c:#0277BD" data-s1-qa="AI insights: 3 classes below 90% this week"><i class="fas fa-chart-line"></i><span>Insights</span></button>
+                  </div>
+
+                  <div class="s1-sec" style="--c:#E65100"><i class="fas fa-wallet"></i> Fee collection</div>
+                  <div class="s1-card">
+                    <div class="s1-split"><div><span>Collected (year)</span><b style="color:#2E7D32">₹48.62L</b></div><div><span>Pending dues</span><b style="color:#C62828">₹13.71L</b></div></div>
+                    <div class="s1-mini-h">Last 6 months</div>
+                    <div class="s1-chart" data-s1-chart='[["Jul",9.8],["Aug",6.2],["Sep",4.1],["Oct",7.4],["Nov",3.9],["Dec",2.6]]' data-unit="L" style="--c:#E65100"></div>
+                  </div>
+
+                  <div class="s1-sec" style="--c:#6A1B9A"><i class="fas fa-chart-column"></i> Attendance · last 7 days</div>
+                  <div class="s1-card">
+                    <div class="s1-chart" data-s1-chart='[["Thu",96],["Fri",93],["Sat",86],["Mon",97],["Tue",95],["Wed",92],["Thu",97]]' data-unit="%" data-max="100" data-grade="1"></div>
+                    <div class="s1-legend"><span style="--c:#2E7D32">≥ 90%</span><span style="--c:#E65100">75–89%</span><span style="--c:#C62828">&lt; 75%</span></div>
+                  </div>
+
+                  <div class="s1-sec" style="--c:#0277BD"><i class="fas fa-children"></i> Students</div>
+                  <div class="s1-card">
+                    <div class="s1-stack"><i style="--w:52.2%;--c:#1565C0"></i><i style="--w:47.8%;--c:#EC407A"></i></div>
+                    <div class="s1-stack-l"><span style="--c:#1565C0"><b>Boys</b> 652 · 52%</span><span style="--c:#EC407A"><b>Girls</b> 596 · 48%</span></div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- MENU DRAWER (over the dashboard) -->
+            <!-- ── STUDENTS ── -->
+            <div class="s1-view" data-view="students">
+              <div class="s1-scroll s1-pad" data-lenis-prevent>
+                <div class="s1-search"><i class="fas fa-magnifying-glass"></i> Search name, roll or admission no.</div>
+                <div class="s1-fchips"><span class="on">All classes</span><span>Grade 6</span><span>Grade 7</span><span>Grade 8</span><span>Grade 9</span></div>
+                <div class="s1-count">1,248 students</div>
+                <div class="s1-card s1-flush" data-s1-studlist></div>
+              </div>
+            </div>
+
+            <!-- ── MARK ATTENDANCE ── -->
+            <div class="s1-view" data-view="attendance">
+              <div class="s1-filter"><i class="fas fa-filter"></i><span>Grade 7 · A · <span data-s1-date>17 Dec 2026</span></span><em>Change</em></div>
+              <div class="s1-sumbar" data-s1-sum></div>
+              <div class="s1-hint">Tap a student to change status · tap a count to mark all</div>
+              <div class="s1-scroll s1-list" data-lenis-prevent data-s1-students></div>
+              <div class="s1-savebar">
+                <button type="button" class="s1-save"><i class="fas fa-floppy-disk"></i> Save</button>
+                <button type="button" class="s1-notify"><i class="fas fa-paper-plane"></i> Notify parents</button>
+              </div>
+            </div>
+
+            <!-- ── NOTIFICATIONS ── -->
+            <div class="s1-view" data-view="notifications">
+              <div class="s1-scroll s1-pad" data-lenis-prevent>
+                <div class="s1-seg s1-seg-sm"><button type="button" class="on">All</button><button type="button">Unread <em data-s1-unread>3</em></button></div>
+                <div class="s1-card s1-flush" data-s1-feed>
+                  <div class="s1-feed unread" style="--c:#2E7D32"><i class="fas fa-money-bill-wave"></i><div><b>Fee payment received</b><span>₹12,500 · Grade 9 B · paid online</span></div><small>2 min</small></div>
+                  <div class="s1-feed unread" style="--c:#6A1B9A"><i class="fas fa-square-check"></i><div><b>Attendance marked · Grade 7 A</b><span>2 absent · parents notified</span></div><small>18 min</small></div>
+                  <div class="s1-feed unread" style="--c:#37474F"><i class="fas fa-person-walking"></i><div><b>Gate pass approved</b><span>Grade 4 C · picked up by parent</span></div><small>40 min</small></div>
+                  <div class="s1-feed" style="--c:#E65100"><i class="fas fa-bullhorn"></i><div><b>Announcement sent</b><span>Winter break notice · 1,248 parents</span></div><small>1 h</small></div>
+                  <div class="s1-feed" style="--c:#00695C"><i class="fas fa-bus"></i><div><b>Route 3 reached school</b><span>42 students on board · on time</span></div><small>2 h</small></div>
+                  <div class="s1-feed" style="--c:#1565C0"><i class="fas fa-file-lines"></i><div><b>Leave request</b><span>Staff · 2 days · waiting for approval</span></div><small>3 h</small></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── SIDE MENU ── -->
             <div class="s1-drawer" data-view="menu" aria-hidden="true">
               <div class="s1-drawer-panel">
-                <div class="s1-drawer-head"><div class="s1-logo">T</div><button type="button" class="s1-ic" data-app-go="home" aria-label="Close menu"><i class="fas fa-times"></i></button></div>
-                <ul class="s1-menu">
-                  <li><i class="fas fa-building"></i>Academic<i class="fas fa-chevron-down"></i></li>
-                  <li><i class="fas fa-store"></i>Reception<i class="fas fa-chevron-down"></i></li>
-                  <li><i class="fas fa-graduation-cap"></i>Student<i class="fas fa-chevron-down"></i></li>
-                  <li><i class="fas fa-user-friends"></i>Employee<i class="fas fa-chevron-down"></i></li>
-                  <li data-app-go="schedule"><i class="fas fa-clipboard"></i>Exam<i class="fas fa-chevron-down"></i></li>
-                  <li><i class="fas fa-briefcase"></i>Resource<i class="fas fa-chevron-down"></i></li>
-                  <li><i class="fas fa-comments"></i>Communication<i class="fas fa-chevron-down"></i></li>
-                  <li data-app-go="attendance"><i class="fas fa-calendar-alt"></i>Calendar<i class="fas fa-chevron-down"></i></li>
-                  <li><i class="fas fa-image"></i>Gallery<i class="fas fa-chevron-down"></i></li>
-                </ul>
-                <div class="s1-drawer-foot">© 2026 Trivarta Tech · Version 5.1</div>
+                <div class="s1-drawer-head">
+                  <span class="s1-av-lg">P</span>
+                  <div><b>Principal</b><span>Trivarta Demo School</span></div>
+                </div>
+                <div class="s1-menu" data-lenis-prevent>
+                  <div class="s1-mg">Academic</div>
+                  <button type="button"><i class="far fa-calendar"></i> Calendar</button>
+                  <button type="button"><i class="far fa-calendar-check"></i> Holidays &amp; Events</button>
+                  <button type="button"><i class="fas fa-book-open"></i> Resources</button>
+                  <div class="s1-mg">Examinations</div>
+                  <button type="button"><i class="far fa-calendar-days"></i> Exam Schedule</button>
+                  <button type="button"><i class="far fa-file-lines"></i> Exam Marks</button>
+                  <div class="s1-mg">Attendance</div>
+                  <button type="button" data-app-go="attendance"><i class="fas fa-square-check"></i> Mark Attendance</button>
+                  <button type="button"><i class="fas fa-qrcode"></i> QR Attendance</button>
+                  <button type="button"><i class="fas fa-expand"></i> Face Attendance</button>
+                  <div class="s1-mg">Finance</div>
+                  <button type="button"><i class="fas fa-money-bill-wave"></i> Fee Collection</button>
+                  <button type="button"><i class="fas fa-circle-exclamation"></i> Due Report</button>
+                  <div class="s1-mg">Front Office</div>
+                  <button type="button"><i class="fas fa-school"></i> Admission Leads</button>
+                  <button type="button"><i class="fas fa-right-from-bracket"></i> Student Gate Passes</button>
+                  <div class="s1-mg">Communication</div>
+                  <button type="button"><i class="fas fa-bullhorn"></i> Announcements</button>
+                  <button type="button"><i class="far fa-comments"></i> Chat</button>
+                  <div class="s1-mg">Transport</div>
+                  <button type="button"><i class="fas fa-bus"></i> Bus Tracking</button>
+                </div>
               </div>
               <div class="s1-scrim" data-app-go="home"></div>
             </div>
 
-            <!-- MARK ATTENDANCE -->
-            <div class="s1-view" data-view="attendance">
-              <div class="s1-top">
-                <button type="button" class="s1-ic" data-app-go="home" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
-                <div class="s1-title">Mark Attendance</div>
-                <button type="button" class="s1-ic" data-app-go="home" aria-label="Home"><i class="fas fa-home"></i></button>
-              </div>
-              <div class="s1-scroll">
-                <label class="s1-lbl">Select Batch <sup>*</sup></label>
-                <div class="s1-field">Grade VII Batch II <i class="fas fa-chevron-down"></i></div>
-                <label class="s1-lbl">Date <sup>*</sup></label>
-                <div class="s1-field"><span data-s1-date>Today</span> <i class="fas fa-calendar-alt"></i></div>
-                <div class="s1-sumrow"><b>Monthly Summary</b><i class="fas fa-chevron-down"></i></div>
-                <div class="s1-actions"><button type="button" class="s1-notify">Send Notification</button><span><button type="button" class="s1-allp">Mark All Present</button><button type="button" class="s1-alla">Mark All Absent</button></span></div>
-                <div class="s1-students" data-s1-students></div>
-              </div>
-              <button type="button" class="s1-submit">Submit</button>
-            </div>
-
-            <!-- EXAM SCHEDULE -->
-            <div class="s1-view" data-view="schedule">
-              <div class="s1-top">
-                <button type="button" class="s1-ic" data-app-go="home" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
-                <div class="s1-title">Schedule</div>
-                <button type="button" class="s1-ic" data-app-go="home" aria-label="Home"><i class="fas fa-home"></i></button>
-              </div>
-              <div class="s1-scroll">
-                <div class="s1-exam"><b>Annual Exam</b><span>Grade VII Batch II <em>7 day(s)</em></span><small>February 15, 2027 to February 21, 2027</small></div>
-                <div class="s1-exam"><b>Annual Exam</b><span>UKG Batch I <em>5 day(s)</em></span><small>February 17, 2027 to February 21, 2027</small></div>
-                <div class="s1-exam"><b>Periodic Test II</b><span>Grade VII Batch II <em>7 day(s)</em></span><small>October 28, 2026 to November 3, 2026</small></div>
-                <div class="s1-exam"><b>Half Yearly Exam</b><span>Grade X Batch I <em>7 day(s)</em></span><small>August 29, 2026 to September 4, 2026</small></div>
-                <div class="s1-exam"><b>Periodic Test I</b><span>Grade II Batch I <em>3 day(s)</em></span><small>July 8, 2026 to July 10, 2026</small></div>
-                <div class="s1-records">Showing 1 to 5 of 8 records</div>
-              </div>
-            </div>
-
-            <!-- bottom navigation -->
-            <nav class="s1-nav">
-              <button type="button" class="on" data-app-go="home" aria-label="Home"><i class="fas fa-home"></i></button>
-              <button type="button" aria-label="Notifications"><i class="far fa-bell"></i><em data-s1-badge>8</em></button>
-              <button type="button" aria-label="Inbox"><i class="fas fa-inbox"></i></button>
-              <button type="button" class="s1-fab" aria-label="Quick add"><i class="fas fa-plus"></i></button>
-              <button type="button" data-app-go="schedule" aria-label="Schedule"><i class="far fa-calendar-alt"></i></button>
-              <button type="button" data-app-go="attendance" aria-label="Attendance"><i class="far fa-check-square"></i></button>
-              <button type="button" aria-label="More"><i class="fas fa-layer-group"></i></button>
+            <nav class="s1-tabbar" aria-label="App tabs">
+              <button type="button" class="on" data-app-go="home"><i class="fas fa-table-cells-large"></i><span>Dashboard</span></button>
+              <button type="button" data-app-go="students"><i class="fas fa-users"></i><span>Students</span></button>
+              <button type="button" data-app-go="attendance"><i class="fas fa-square-check"></i><span>Attendance</span></button>
+              <button type="button" data-app-go="notifications"><i class="fas fa-bell"></i><em data-s1-badge>3</em><span>Notifications</span></button>
             </nav>
-            <div class="s1-toast" data-s1-toast></div>
+            <div class="s1-toast" data-s1-toast role="status" aria-live="polite"></div>
           </div>
         </div>
-        <div class="app-float af-1"><div class="df-ic ic-green"><i class="fas fa-bell"></i></div><div><b>Push notification</b><span>Sent to 34 parents</span></div></div>
-        <div class="app-float af-2"><div class="df-ic ic-blue"><i class="fas fa-check-double"></i></div><div><b>Attendance saved</b><span>Grade VII Batch II</span></div></div>
+        <div class="app-float af-1"><div class="df-ic ic-green"><i class="fas fa-money-bill-wave"></i></div><div><b>Fee received · ₹12,500</b><span>Receipt sent on WhatsApp</span></div></div>
+        <div class="app-float af-2"><div class="df-ic ic-blue"><i class="fas fa-square-check"></i></div><div><b>Attendance saved</b><span>Grade 7 A · parents notified</span></div></div>
       </div>
     </div>
   </div>

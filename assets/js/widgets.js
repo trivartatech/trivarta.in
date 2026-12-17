@@ -407,7 +407,7 @@
     }
   })();
 
-  /* ── 6. Schools One ERP app (interactive phone) ──────── */
+  /* ── 6. Schools One ERP app (interactive phone, mirrors the real admin app) ── */
   (function () {
     var phone = $('#s1App');
     if (!phone) return;
@@ -415,99 +415,212 @@
     var steps = $$('.app-step', section);
     var views = $$('.s1-view', phone);
     var drawer = $('.s1-drawer', phone);
-    var navBtns = $$('.s1-nav [data-app-go]', phone);
+    var tabs = $$('.s1-tabbar [data-app-go]', phone);
+    var titleEl = $('[data-s1-title]', phone);
     var toastEl = $('[data-s1-toast]', phone);
     var badge = $('[data-s1-badge]', phone);
-    var list = $('[data-s1-students]', phone);
+    var homeScroll = $('[data-view="home"] .s1-scroll', phone);
+    var TITLES = { home: 'Dashboard', students: 'Students', attendance: 'Mark Attendance', notifications: 'Notifications' };
+    var C = { ok: '#2E7D32', bad: '#C62828', warn: '#E65100', pur: '#6A1B9A', a: '#1565C0', mut: '#78909C' };
+    var fmt = function (n) { return Math.round(n).toLocaleString('en-IN'); };
 
-    /* status bar clock + today's date */
+    /* clock, greeting, dates */
     var clockEl = $('[data-s1-clock]', phone);
     function tick() { if (clockEl) clockEl.textContent = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).replace(/\s?[ap]m/i, ''); }
     tick(); setInterval(tick, 30000);
+    var now = new Date(), h = now.getHours();
+    var greet = $('[data-s1-greet]', phone);
+    if (greet) greet.textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    var todayEl = $('[data-s1-today]', phone);
+    if (todayEl) todayEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
     var dateEl = $('[data-s1-date]', phone);
-    if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (dateEl) dateEl.textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-    /* student list (sample data) */
-    var STUDENTS = [
-      ['Aarav Sharma', 'AS', 'TRVADM136'], ['Diya Kulkarni', 'DK', 'TRVADM146'], ['Rohan Mehta', 'RM', 'TRVADM139'],
-      ['Nisha Patil', 'NP', 'TRVADM137'], ['Kiran Rao', 'KR', 'TRVADM141']
-    ];
-    var LABEL = { p: 'Present', a: 'Absent', l: 'Late' };
-    var START = ['p', 'a', 'l', 'p', 'p'];
-    STUDENTS.forEach(function (s) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 's1-stu';
-      b.innerHTML = '<span class="s1-av">' + s[1] + '</span><span><b>' + s[0] + '</b><span>Grade VII Batch II</span><span class="s1-st"></span></span><span class="s1-id">' + s[2] + '</span>';
-      list.appendChild(b);
-    });
-    var rows = $$('.s1-stu', phone);
-    function setSt(row, st) {
-      row.setAttribute('data-st', st);
-      $('.s1-st', row).textContent = LABEL[st];
-      row.classList.remove('pulse'); void row.offsetWidth; row.classList.add('pulse');
+    /* tick-ring gauges: 40 ticks that fill one by one */
+    function buildRing(r) {
+      var size = +r.getAttribute('data-size') || 62, n = 40, th = size * 0.11;
+      var html = '';
+      for (var i = 0; i < n; i++) html += '<i style="transform:rotate(' + (360 / n * i) + 'deg) translateY(-' + (size / 2 - th / 2).toFixed(1) + 'px)"></i>';
+      r.insertAdjacentHTML('afterbegin', html);
     }
-    function resetAtt() { rows.forEach(function (r, i) { setSt(r, START[i]); r.classList.remove('pulse'); }); }
-    function cycle(i) { var r = rows[i]; var nx = { p: 'a', a: 'l', l: 'p' }[r.getAttribute('data-st')]; setSt(r, nx); }
-    function markAll(st) { rows.forEach(function (r, i) { setTimeout(function () { setSt(r, st); }, i * 90); }); }
+    function fillRing(r, pct) {
+      var ticks = $$('i', r), target = Math.round(pct / 100 * ticks.length), k = 0;
+      clearInterval(r._t);
+      ticks.forEach(function (t) { t.classList.remove('on'); });
+      $('b', r).textContent = Math.round(pct) + '%';
+      if (REDUCED) { ticks.slice(0, target).forEach(function (t) { t.classList.add('on'); }); return; }
+      r._t = setInterval(function () { if (k >= target) return clearInterval(r._t); ticks[k++].classList.add('on'); }, Math.max(12, 700 / target));
+    }
+    var rings = $$('[data-ring]', phone);
+    rings.forEach(buildRing);
+
+    /* bar charts — tap a bar for its value */
+    function grade(v) { return v >= 90 ? C.ok : v >= 75 ? C.warn : C.bad; }
+    $$('[data-s1-chart]', phone).forEach(function (el) {
+      var data = JSON.parse(el.getAttribute('data-s1-chart'));
+      var unit = el.getAttribute('data-unit'), max = +el.getAttribute('data-max') || Math.max.apply(null, data.map(function (d) { return d[1]; }));
+      var graded = el.hasAttribute('data-grade');
+      var show = function (d) { return unit === '%' ? d[1] + '%' : '₹' + d[1] + unit; };
+      el.innerHTML = '<div class="s1-chart-tip">Tap a bar for details</div><div class="s1-bars">' +
+        data.map(function (d) { return '<button type="button" aria-label="' + d[0] + ' ' + show(d) + '"><i style="--bc:' + (graded ? grade(d[1]) : 'var(--c)') + '" data-h="' + Math.max(6, d[1] / max * 76) + '"></i></button>'; }).join('') +
+        '</div><div class="s1-blabels">' + data.map(function (d) { return '<span>' + d[0] + '</span>'; }).join('') + '</div>';
+      var tip = $('.s1-chart-tip', el), bars = $('.s1-bars', el), btns = $$('button', bars);
+      btns.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          var on = b.classList.contains('sel');
+          btns.forEach(function (x) { x.classList.remove('sel'); });
+          bars.classList.toggle('dim', !on);
+          if (on) { tip.textContent = 'Tap a bar for details'; return; }
+          b.classList.add('sel');
+          tip.innerHTML = '<b>' + data[i][0] + ' <span>' + show(data[i]) + '</span></b>';
+        });
+      });
+      el._grow = function () { $$('i', bars).forEach(function (i) { i.style.height = i.getAttribute('data-h') + 'px'; }); };
+    });
+
+    /* attendance today: Students | Staff */
+    var ATT = {
+      students: { present: 1189, late: 9, half: 5, absent: 26, leave: 5, none: 14, total: 1248, who: 'students' },
+      staff:    { present: 79,   late: 2, half: 1, absent: 1,  leave: 3, none: 0,  total: 86,   who: 'staff' }
+    };
+    var attRing = $('[data-att-ring]', phone);
+    function showAtt(key, animate) {
+      var d = ATT[key], marked = d.total - d.none, inn = d.present + d.late + d.half, pct = inn / marked * 100;
+      $$('[data-s1-seg] button', phone).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-att') === key); });
+      Object.keys(d).forEach(function (k) { var c = $('[data-att-c="' + k + '"]', phone); if (c) c.textContent = fmt(d[k]); });
+      $('[data-att-v="in"]', phone).textContent = fmt(inn);
+      $('[data-att-v="marked"]', phone).textContent = fmt(marked);
+      $('[data-att-v="total"]', phone).textContent = fmt(d.total);
+      $('[data-att-v="who"]', phone).textContent = d.who;
+      var pill = $('[data-att-pill]', phone);
+      pill.classList.toggle('ok', !d.none);
+      pill.innerHTML = d.none ? '<i class="fas fa-circle-exclamation"></i> ' + d.none + ' not marked yet' : '<i class="fas fa-check-double"></i> Everyone marked';
+      attRing.style.setProperty('--rc', grade(pct));
+      if (animate !== false) fillRing(attRing, pct);
+    }
+
+    /* students tab */
+    var STU = [
+      ['Aarav Sharma', 'Grade 7 · A · Roll 1', '#1565C0'], ['Ananya Rao', 'Grade 7 · A · Roll 2', '#EC407A'],
+      ['Diya Kulkarni', 'Grade 7 · A · Roll 3', '#6A1B9A'], ['Ishaan Patil', 'Grade 7 · A · Roll 4', '#00695C'],
+      ['Kavya Nair', 'Grade 7 · A · Roll 5', '#E65100'], ['Rohan Mehta', 'Grade 7 · A · Roll 6', '#0277BD'],
+      ['Sneha Gowda', 'Grade 7 · A · Roll 7', '#2E7D32'], ['Vihaan Joshi', 'Grade 7 · A · Roll 8', '#37474F']
+    ];
+    var ini = function (n) { return n.split(' ').map(function (w) { return w[0]; }).join(''); };
+    $('[data-s1-studlist]', phone).innerHTML = STU.map(function (s) {
+      return '<div class="s1-srow"><span class="s1-av" style="--c:' + s[2] + '">' + ini(s[0]) + '</span><div><b>' + s[0] + '</b><span>' + s[1] + '</span></div><i class="fas fa-chevron-right"></i></div>';
+    }).join('');
+
+    /* mark attendance — same statuses and colours as the app */
+    var ST = [
+      { k: 'present', s: 'P', c: C.ok }, { k: 'absent', s: 'A', c: C.bad }, { k: 'late', s: 'L', c: C.warn },
+      { k: 'half_day', s: 'H', c: C.pur }, { k: 'leave', s: 'Lv', c: C.a }
+    ];
+    var STM = {}; ST.forEach(function (x) { STM[x.k] = x; });
+    var list = $('[data-s1-students]', phone), sumbar = $('[data-s1-sum]', phone);
+    list.innerHTML = STU.slice(0, 7).map(function (s, i) {
+      return '<button type="button" class="s1-stu"><span class="s1-avw"><span class="s1-av" style="--c:' + s[2] + '">' + ini(s[0]) + '</span></span>' +
+        '<span class="s1-who"><b>' + s[0] + '</b><span>Roll #' + (i + 1) + '</span></span><span class="s1-st">–</span><i class="far fa-file-lines s1-note"></i></button>';
+    }).join('');
+    sumbar.innerHTML = ST.map(function (x) { return '<button type="button" data-all="' + x.k + '" style="--c:' + x.c + '"><b>0</b><small>' + x.s + '</small></button>'; }).join('') +
+      '<button type="button" data-all="" style="--c:' + C.mut + '"><b>7</b><small>—</small></button><span class="s1-marked"><i class="fas fa-circle-check"></i> Marked</span>';
+    var rows = $$('.s1-stu', list), state = rows.map(function () { return null; });
+    function paint(i, pop) {
+      var r = rows[i], m = state[i] ? STM[state[i]] : null;
+      if (m) r.style.setProperty('--sc', m.c); else r.style.removeProperty('--sc');
+      $('.s1-st', r).textContent = m ? m.s : '–';
+      if (pop) { r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); }
+    }
+    function summary() {
+      ST.forEach(function (x) { $('[data-all="' + x.k + '"] b', sumbar).textContent = state.filter(function (s) { return s === x.k; }).length; });
+      var un = state.filter(function (s) { return !s; }).length, ub = $('[data-all=""]', sumbar);
+      ub.style.display = un ? '' : 'none'; $('b', ub).textContent = un;
+    }
+    function setSt(i, k) { state[i] = k; paint(i, true); summary(); sumbar.classList.remove('saved'); }
+    function cycleSt(i) {
+      var idx = ST.map(function (x) { return x.k; }).indexOf(state[i]);
+      setSt(i, ST[(idx + 1) % ST.length].k);
+    }
+    function markAll(k) { state.forEach(function (_, i) { setTimeout(function () { setSt(i, k || null); }, i * 70); }); }
+    function resetAtt() { state = state.map(function () { return null; }); rows.forEach(function (_, i) { paint(i); }); summary(); sumbar.classList.remove('saved'); list.scrollTop = 0; }
     resetAtt();
 
     var toastT;
-    function toast(msg) {
-      toastEl.innerHTML = msg;
+    function toast(msg, icon) {
+      toastEl.innerHTML = '<i class="fas ' + (icon || 'fa-circle-check') + '"></i>' + msg;
       toastEl.classList.add('show');
       clearTimeout(toastT);
-      toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+      toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
     }
-    function bumpBadge() { badge.textContent = String(parseInt(badge.textContent, 10) + 1); }
-    function submit() {
-      var a = rows.filter(function (r) { return r.getAttribute('data-st') === 'a'; }).length;
-      toast('<i class="fas fa-check-circle"></i> Attendance saved' + (a ? ' · ' + a + ' absent alert' + (a > 1 ? 's' : '') + ' sent' : ''));
-      bumpBadge();
-    }
-
-    /* dashboard tabs */
-    var tabs = $$('[data-s1-tab]', phone);
-    function tab(key) {
-      tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-s1-tab') === key); });
-      $$('[data-s1-panel]', phone).forEach(function (p) { p.hidden = p.getAttribute('data-s1-panel') !== key; });
+    function save() {
+      if (state.some(function (s) { return !s; })) { toast('Mark every student first', 'fa-circle-exclamation'); return; }
+      sumbar.classList.add('saved');
+      var a = state.filter(function (s) { return s === 'absent'; }).length;
+      toast('Attendance saved' + (a ? ' · ' + a + ' absent alert' + (a > 1 ? 's' : '') + ' sent' : ''));
     }
 
-    /* navigation between screens */
+    /* notifications */
+    var feed = $('[data-s1-feed]', phone), unreadEl = $('[data-s1-unread]', phone);
+    var NEW = [
+      ['#0277BD', 'fa-school', 'New admission enquiry', 'From the website · Grade 1 · call back today'],
+      ['#2E7D32', 'fa-money-bill-wave', 'Fee payment received', '₹8,200 · Grade 5 A · UPI'],
+      ['#00695C', 'fa-bus', 'Route 5 left school', '38 students on board']
+    ], nIdx = 0;
+    function setBadge(n) { badge.textContent = n; badge.style.display = n ? '' : 'none'; unreadEl.textContent = n; badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+    function pushNote() {
+      var n = NEW[nIdx++ % NEW.length];
+      feed.insertAdjacentHTML('afterbegin', '<div class="s1-feed unread fresh" style="--c:' + n[0] + '"><i class="fas ' + n[1] + '"></i><div><b>' + n[2] + '</b><span>' + n[3] + '</span></div><small>now</small></div>');
+      var all = $$('.s1-feed', feed); if (all.length > 7) all[all.length - 1].remove();
+      setBadge($$('.s1-feed.unread', feed).length);
+    }
+
+    /* navigation */
     var current = 'home';
     function go(name) {
-      current = name;
-      var base = name === 'menu' ? 'home' : name;
+      var prev = current; current = name;
+      var base = name === 'menu' ? prev === 'menu' ? 'home' : $('.s1-view.active', phone).getAttribute('data-view') : name;
       views.forEach(function (v) { v.classList.toggle('active', v.getAttribute('data-view') === base); });
       drawer.classList.toggle('active', name === 'menu');
       drawer.setAttribute('aria-hidden', name === 'menu' ? 'false' : 'true');
-      navBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-app-go') === base); });
+      titleEl.textContent = TITLES[base] || 'Dashboard';
+      tabs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-app-go') === base); });
       steps.forEach(function (s) {
         var on = s.getAttribute('data-app-go') === name;
         s.classList.toggle('active', on);
         s.setAttribute('aria-selected', on ? 'true' : 'false');
         s.style.setProperty('--p', on && !auto ? 1 : 0);
       });
-      /* phones: keep the active step visible in its scrolling strip (never scrolls the page) */
       var strip = steps.length ? steps[0].parentElement : null;
       var act = steps.filter(function (s) { return s.classList.contains('active'); })[0];
       if (strip && act && strip.scrollWidth > strip.clientWidth) {
         strip.scrollTo({ left: act.offsetLeft - (strip.clientWidth - act.offsetWidth) / 2, behavior: 'smooth' });
       }
+      if (name === 'notifications' && prev !== 'notifications') setTimeout(function () { $$('.s1-feed.unread', feed).forEach(function (f, i) { if (i > 2) f.classList.remove('unread'); }); }, 50);
     }
+    $$('.s1-menu button', phone).forEach(function (b, i) { b.style.setProperty('--i', i); });
 
-    /* guided tour: plays until the visitor takes over */
-    var ORDER = ['home', 'menu', 'attendance', 'schedule'];
+    /* guided tour — plays until the visitor takes over */
+    function scrollHome(y) { homeScroll.scrollTo({ top: y, behavior: REDUCED ? 'auto' : 'smooth' }); }
+    function secTop(sel) { var el = $(sel, homeScroll); return el ? el.offsetTop - 6 : 0; }
+    var ORDER = ['home', 'menu', 'attendance', 'notifications'];
     var CH = {
-      home: { dur: 7000, enter: function () { tab('att'); }, acts: [[2300, function () { tab('fee'); }], [4600, function () { tab('svc'); }]] },
-      menu: { dur: 3600, acts: [] },
-      attendance: { dur: 7000, enter: resetAtt, acts: [
-        [1300, function () { cycle(1); }], [2500, function () { cycle(2); }],
-        [3700, function () { markAll('p'); }], [5000, function () { submit(); }]] },
-      schedule: { dur: 4600, acts: [] }
+      home: { dur: 11000, enter: function () { scrollHome(0); showAtt('students'); }, acts: [
+        [2600, function () { scrollHome(secTop('.s1-card')); }],
+        [3800, function () { showAtt('staff'); }],
+        [5600, function () { showAtt('students'); scrollHome(secTop('.s1-quick') - 26); }],
+        [7600, function () { scrollHome(secTop('.s1-split') - 36); }],
+        [9000, function () { var b = $$('.s1-bars button', homeScroll)[0]; if (b) b.click(); }],
+        [10400, function () { var b = $('.s1-bars button.sel', homeScroll); if (b) b.click(); scrollHome(0); }]] },
+      menu: { dur: 3800, acts: [] },
+      attendance: { dur: 8000, enter: resetAtt, acts: [
+        [1200, function () { markAll('present'); }],
+        [2600, function () { cycleSt(2); }],
+        [3500, function () { cycleSt(5); }], [3900, function () { cycleSt(5); }],
+        [5200, save]] },
+      notifications: { dur: 5000, acts: [[1400, pushNote]] }
     };
-    var auto = !REDUCED, chIdx = 0, elapsed = 0, fired = 0, hover = false;
+    var auto = !REDUCED, chIdx = 0, elapsed = 0, fired = 0, hover = false, last = null;
     var vis = trackVisible(section);
-
     function startChapter(i) {
       chIdx = i % ORDER.length; elapsed = 0; fired = 0;
       var ch = CH[ORDER[chIdx]];
@@ -519,7 +632,6 @@
       auto = false;
       steps.forEach(function (s) { s.style.setProperty('--p', s.classList.contains('active') ? 1 : 0); });
     }
-    var last = null;
     function loop(ts) {
       if (!auto) return;
       if (last === null) last = ts;
@@ -538,39 +650,48 @@
     /* visitor interaction */
     phone.addEventListener('mouseenter', function () { hover = true; });
     phone.addEventListener('mouseleave', function () { hover = false; });
+    phone.addEventListener('wheel', stopAuto, { passive: true });
+    phone.addEventListener('touchstart', stopAuto, { passive: true });
     phone.addEventListener('click', function (e) {
-      var t = e.target.closest('button, li, .s1-scrim');
-      if (!t) return;
+      var t = e.target.closest('button, .s1-scrim, .s1-tile, .s1-srow, .s1-feed');
+      if (!t || !e.isTrusted && auto) return;
       stopAuto();
       if (t.hasAttribute('data-app-go')) {
         var to = t.getAttribute('data-app-go'), from = current;
         go(to);
-        if (to === 'attendance' && from !== 'attendance') resetAtt();
+        if (to === 'attendance' && from !== 'attendance' && from !== 'menu') resetAtt();
         return;
       }
-      if (t.hasAttribute('data-s1-tab')) { tab(t.getAttribute('data-s1-tab')); return; }
-      if (t.classList.contains('s1-stu')) { cycle(rows.indexOf(t)); return; }
-      if (t.classList.contains('s1-allp')) { markAll('p'); return; }
-      if (t.classList.contains('s1-alla')) { markAll('a'); return; }
-      if (t.classList.contains('s1-notify')) { toast('<i class="fas fa-bell"></i> Notification sent to 5 parents'); bumpBadge(); return; }
-      if (t.classList.contains('s1-submit')) { submit(); return; }
-      if (t.classList.contains('s1-fab')) { toast('<i class="fas fa-plus-circle"></i> Quick add: student, fee, notice…'); return; }
+      if (t.hasAttribute('data-att')) { showAtt(t.getAttribute('data-att')); return; }
+      if (t.hasAttribute('data-s1-qa')) { toast(t.getAttribute('data-s1-qa'), 'fa-bolt'); return; }
+      if (t.hasAttribute('data-all')) { markAll(t.getAttribute('data-all')); return; }
+      if (t.classList.contains('s1-stu')) { cycleSt(rows.indexOf(t)); return; }
+      if (t.classList.contains('s1-save')) { save(); return; }
+      if (t.classList.contains('s1-notify')) { toast('SMS + app alert sent to 7 parents', 'fa-paper-plane'); return; }
+      if (t.classList.contains('s1-tile')) { toast($('span', t).textContent + ': opens the full report', 'fa-arrow-right'); return; }
+      if (t.classList.contains('s1-srow')) { toast('Opens ' + $('b', t).textContent + '’s profile', 'fa-user'); return; }
+      if (t.classList.contains('s1-feed')) { t.classList.remove('unread'); setBadge($$('.s1-feed.unread', feed).length); return; }
+      if (t.closest('.s1-menu')) { toast(t.textContent.trim() + ' — one of 30+ modules', 'fa-layer-group'); return; }
     });
     steps.forEach(function (s) {
       s.addEventListener('click', function () {
         stopAuto();
         var name = s.getAttribute('data-app-go');
         go(name);
-        if (name === 'home') tab('att');
+        if (name === 'home') scrollHome(0);
         if (name === 'attendance') resetAtt();
       });
     });
 
-    /* tiles count up the first time the app scrolls into view */
+    /* first time the app scrolls into view */
     whenVisible(phone, function () {
+      phone.classList.add('seen');
       $$('[data-s1-count]', phone).forEach(function (el) {
-        tween(0, +el.getAttribute('data-s1-count'), 1400, function (v) { el.textContent = Math.round(v); });
+        tween(0, +el.getAttribute('data-s1-count'), 1400, function (v) { el.textContent = fmt(v); });
       });
+      fillRing(rings[0], 97);
+      showAtt('students');
+      $$('[data-s1-chart]', phone).forEach(function (c) { setTimeout(c._grow, 300); });
       startChapter(0);
       if (auto) requestAnimationFrame(loop);
     }, 0.3);
