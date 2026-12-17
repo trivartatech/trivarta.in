@@ -226,7 +226,7 @@
     }
   })();
 
-  /* ── 2. Module explorer ──────────────────────────────── */
+  /* ── 2. Module explorer — six mini replicas of real ERP pages (sample data) ── */
   (function () {
     var mx = $('#moduleExplorer');
     if (!mx) return;
@@ -234,24 +234,253 @@
     var panels = $$('.mx-panel', mx);
     var tabBar = $('.mx-tabs', mx);
     var stage = $('.mx-stage', mx);
+    var P = {};
+    panels.forEach(function (p) { P[p.getAttribute('data-mx')] = p; });
 
-    /* build the attendance grid: 35 students, 2 absent */
-    var grid = $('[data-att-grid]', mx);
-    if (grid) {
-      var initials = ['AS','DK','RM','NP','VK','SR','AN','PG','KM','LT','MR','YS','HB','IJ','TK','GN','BR','CS','OM','EP',
-                      'FA','UV','JD','QZ','WS','RK','ZA','XM','PL','NR','SB','KG','AT','MV','DY'];
-      initials.forEach(function (ini, i) {
-        var c = document.createElement('div');
-        c.className = 'att ' + ((i === 8 || i === 23) ? 'a' : 'p');
-        c.style.setProperty('--i', i);
-        c.textContent = ini;
-        grid.appendChild(c);
+    var today = new Date();
+    var dd = ('0' + today.getDate()).slice(-2) + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + today.getFullYear();
+    $$('[data-ep-today]', mx).forEach(function (e) { e.textContent = dd; });
+
+    /* scene timers — cleared whenever the panel changes */
+    var timers = [], token = 0;
+    function later(ms, fn) { var t = token; timers.push(setTimeout(function () { if (t === token) fn(); }, REDUCED ? 0 : ms)); }
+    function clearScene() { token++; timers.forEach(clearTimeout); timers = []; }
+    function toast(panel, text) {
+      var el = $('[data-ep-toast]', panel);
+      if (!el) return;
+      $('span', el).textContent = text;
+      el.classList.add('show');
+      later(3200, function () { el.classList.remove('show'); });
+    }
+    function press(el, cb) {
+      el.classList.add('press');
+      later(180, function () { el.classList.remove('press'); if (cb) cb(); });
+    }
+
+    /* ── Fee Collection: type the amount, save, receipt goes out ── */
+    function feeScene(p) {
+      var typed = $('[data-fc="typed"]', p), paid = $('[data-fc="paid"]', p), bal = $('[data-fc="bal"]', p);
+      var row = $('[data-fc="t2"]', p), save = $('[data-fc="save"]', p);
+      typed.textContent = ''; typed.classList.add('caret');
+      paid.textContent = '₹26,000'; bal.textContent = '₹12,000';
+      row.classList.remove('hl');
+      $('b', row.lastElementChild).className = 'o';
+      var sm = $('small', row); sm.className = 'o'; sm.textContent = 'Bal: ₹10,500';
+      $('[data-ep-toast]', p).classList.remove('show');
+      var s = '10,500';
+      for (var i = 1; i <= s.length; i++) (function (k) { later(700 + k * 170, function () { typed.textContent = s.slice(0, k); }); })(i);
+      later(2400, function () {
+        typed.classList.remove('caret');
+        press(save, function () {
+          paid.textContent = '₹36,500'; bal.textContent = '₹1,500';
+          [paid, bal].forEach(function (e) { e.parentNode.classList.remove('flash'); void e.offsetWidth; e.parentNode.classList.add('flash'); });
+          row.classList.add('hl');
+          $('b', row.lastElementChild).className = 'g';
+          sm.className = 'g'; sm.textContent = 'Fully paid ✓';
+          toast(p, 'Payment saved · Receipt RCT-0418 sent to parent on WhatsApp');
+        });
       });
     }
 
-    var DUR = 7000;
-    var idx = 0, elapsed = 0, auto = !REDUCED, hover = false;
+    /* ── Mark Attendance: P / A / L / H / LV, then save & notify ── */
+    var ST = [['present', 'P', 'st-p'], ['absent', 'A', 'st-a'], ['late', 'L', 'st-l'], ['half_day', 'H', 'st-h'], ['leave', 'LV', 'st-v']];
+    var STU = [[1, 'Aarav Sharma'], [2, 'Ananya Rao'], [3, 'Diya Kulkarni'], [4, 'Ishaan Patil'], [5, 'Kavya Nair'], [6, 'Rohan Mehta'], [7, 'Sneha Gowda'], [8, 'Vihaan Joshi']];
+    var CLASS_SIZE = 38;
+    var att = {};
+    function attRender(p) {
+      var rows = $('[data-at-rows]', p);
+      if (!rows.children.length) {
+        rows.innerHTML = STU.map(function (s, i) {
+          return '<div class="at-tr" data-i="' + i + '"><span>' + s[0] + '</span><b>' + s[1] + '</b><div class="at-st">' +
+            ST.map(function (t) { return '<s class="' + t[2] + '" data-st="' + t[0] + '" title="' + t[0].replace('_', ' ') + '">' + t[1] + '</s>'; }).join('') +
+            '</div><span class="at-rem">Optional notes...</span></div>';
+        }).join('');
+        rows.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-st]');
+          if (!b) return;
+          stopAuto();
+          clearScene();
+          setAtt(p, +b.closest('.at-tr').getAttribute('data-i'), b.getAttribute('data-st'));
+        });
+        $$('[data-at-all]', p).forEach(function (b) {
+          b.addEventListener('click', function () {
+            stopAuto(); clearScene();
+            STU.forEach(function (s, i) { att[i] = b.getAttribute('data-at-all'); });
+            attPaint(p);
+          });
+        });
+        $('[data-at-notify]', p).addEventListener('click', function () { stopAuto(); clearScene(); attSave(p, true); });
+        $('[data-at-save]', p).addEventListener('click', function () { stopAuto(); clearScene(); attSave(p, false); });
+      }
+      attPaint(p);
+    }
+    function attPaint(p) {
+      $$('.at-tr', p).forEach(function (r, i) {
+        $$('[data-st]', r).forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-st') === att[i]); });
+      });
+      var c = { present: CLASS_SIZE - STU.length, absent: 0, late: 0, half_day: 0, leave: 0 };
+      STU.forEach(function (s, i) { c[att[i]]++; });
+      $('[data-at-sum]', p).innerHTML =
+        '<span><i style="--c:#10b981"></i>Present: <b>' + c.present + '</b></span>' +
+        '<span><i style="--c:#e11d48"></i>Absent: <b>' + c.absent + '</b></span>' +
+        '<span><i style="--c:#f59e0b"></i>Late: <b>' + c.late + '</b></span>' +
+        '<span><i style="--c:#ea580c"></i>Half Day: <b>' + c.half_day + '</b></span>' +
+        '<span><i style="--c:#2563eb"></i>Leave: <b>' + c.leave + '</b></span>';
+      return c;
+    }
+    function setAtt(p, i, st, note) {
+      att[i] = st;
+      var r = $$('.at-tr', p)[i];
+      $$('.at-tr', p).forEach(function (x) { x.classList.remove('hl'); });
+      r.classList.add('hl');
+      var b = $('[data-st="' + st + '"]', r);
+      b.classList.add('pop'); setTimeout(function () { b.classList.remove('pop'); }, 220);
+      if (note) { var rm = $('.at-rem', r); rm.textContent = note; rm.classList.add('has'); }
+      attPaint(p);
+    }
+    function attSave(p, notify) {
+      var c = attPaint(p);
+      $$('.at-tr', p).forEach(function (x) { x.classList.remove('hl'); });
+      press($(notify ? '[data-at-notify]' : '[data-at-save]', p), function () {
+        var alerts = c.absent + c.late;
+        toast(p, 'Attendance saved · ' + c.present + ' present' + (notify ? ' · ' + alerts + ' parent alert' + (alerts === 1 ? '' : 's') + ' sent' : ''));
+      });
+    }
+    function attScene(p) {
+      STU.forEach(function (s, i) { att[i] = 'present'; });
+      $$('.at-rem', p).forEach(function (r) { r.textContent = 'Optional notes...'; r.classList.remove('has'); });
+      $('[data-ep-toast]', p).classList.remove('show');
+      attRender(p);
+      later(900, function () { setAtt(p, 5, 'absent'); });
+      later(1900, function () { setAtt(p, 6, 'late', 'Bus delayed'); });
+      later(2900, function () { setAtt(p, 3, 'leave', 'Family function'); });
+      later(4100, function () { attSave(p, true); });
+    }
+
+    /* ── Exam Results: rows slide in, then report cards are ready ── */
+    function examScene(p) {
+      $('[data-ep-toast]', p).classList.remove('show');
+      later(2600, function () { toast(p, 'Report cards generated for 38 students · ready to print'); });
+    }
+
+    /* ── Live Bus Tracking: the bus moves stop to stop ── */
+    var STOPS = [['Old Town', '7:32', 0], ['Market Road', '7:38', 0.2], ['Bus Stand', '7:45', 0.42], ['Hospital Cross', '7:51', 0.62], ['Temple Street', '7:56', 0.82], ['School', '8:05', 1]];
+    var btBuilt = false;
+    function busScene(p) {
+      var route = $('[data-bt="route"]', p), done = $('[data-bt="done"]', p), bus = $('[data-bt="bus"]', p);
+      var L = route.getTotalLength();
+      if (!btBuilt) {
+        btBuilt = true;
+        $('[data-bt="stops"]', p).innerHTML = STOPS.slice(0, -1).map(function (s) {
+          var pt = route.getPointAtLength(L * s[2]);
+          return '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="5" fill="#fff" stroke="#6366f1" stroke-width="2.5"/>';
+        }).join('');
+        done.style.strokeDasharray = L;
+      }
+      var tl = $('[data-bt="tl"]', p), next = $('[data-bt="next"]', p), eta = $('[data-bt="eta"]', p);
+      var sp1 = $('[data-bt="speed"]', p), sp2 = $('[data-bt="speed2"]', p);
+      var from = 0.3, to = 0.96, dur = 7600, t0 = null, my = token, lastStop = -1;
+      function paintTl(f) {
+        var ni = STOPS.findIndex(function (s) { return s[2] > f; });
+        if (ni === -1) ni = STOPS.length - 1;
+        if (ni === lastStop) return;
+        lastStop = ni;
+        tl.innerHTML = STOPS.map(function (s, i) {
+          var cls = i < ni ? 'done' : i === ni ? 'next' : '';
+          if (i === STOPS.length - 1) cls += ' sch';
+          return '<li class="' + cls + '"><span>' + s[0] + '</span><small>' + s[1] + '</small></li>';
+        }).join('');
+        next.textContent = STOPS[ni][0];
+      }
+      function frame(ts) {
+        if (my !== token) return;
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur);
+        var f = from + (to - from) * k;
+        var pt = route.getPointAtLength(L * f);
+        bus.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
+        done.style.strokeDashoffset = (L * (1 - f)).toFixed(1);
+        paintTl(f);
+        var ni = STOPS.findIndex(function (s) { return s[2] > f; });
+        var gap = ni === -1 ? 0 : (STOPS[ni][2] - f) * 22;
+        eta.textContent = gap < 0.6 ? 'Arriving' : Math.ceil(gap) + ' min';
+        var spd = Math.round(30 + 6 * Math.sin(ts / 700));
+        if (sp1) sp1.textContent = spd + ' km/h';
+        if (sp2) sp2.textContent = spd + ' km/h';
+        if (k < 1 && !REDUCED) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ── Parent app: ring fills, page scrolls, bus reaches school ── */
+    var paRing = $('[data-pa-ring]', mx);
+    if (paRing) {
+      var size = +paRing.getAttribute('data-size') || 62, n = 40, th = size * 0.11, h = '';
+      for (var i = 0; i < n; i++) h += '<i style="transform:rotate(' + (360 / n * i) + 'deg) translateY(-' + (size / 2 - th / 2).toFixed(1) + 'px)"></i>';
+      paRing.insertAdjacentHTML('afterbegin', h);
+    }
+    function appScene(p) {
+      var ticks = $$('i', paRing), target = Math.round(+paRing.getAttribute('data-pa-ring') / 100 * ticks.length), k = 0;
+      ticks.forEach(function (t) { t.classList.remove('on'); });
+      var my = token;
+      (function step() { if (my !== token || k >= target) return; ticks[k++].classList.add('on'); setTimeout(step, REDUCED ? 0 : 18); })();
+      var sc = $('[data-pa-scroll]', p), bus = $('[data-pa-bus]', p);
+      sc.scrollTop = 0;
+      bus.textContent = 'On the way'; bus.style.color = '#E65100';
+      later(2600, function () { bus.textContent = 'Reached school'; bus.style.color = '#2E7D32'; });
+      later(3400, function () { smoothScroll(sc, sc.scrollHeight - sc.clientHeight, 1500); });
+      later(6200, function () { smoothScroll(sc, 0, 900); });
+    }
+    function smoothScroll(el, to, ms) {
+      var from = el.scrollTop, my = token;
+      tween(0, 1, ms, function (v) { if (my === token) el.scrollTop = from + (to - from) * v; });
+    }
+
+    /* ── Communication: messages keep going out ── */
+    var LOGS = [
+      ['whatsapp', 'emerald', 'fab fa-whatsapp', 'Fee receipt RCT-0418', 'Parent of Aarav S. · delivered'],
+      ['sms', 'indigo', 'far fa-message', 'Absent alert — Grade 7 B', 'Parent of Rohan M. · delivered'],
+      ['voice', 'amber', 'fas fa-phone', 'Fee reminder voice call', '42 parents · Grade 9'],
+      ['email', 'slate', 'far fa-envelope', 'Half-yearly report cards', '38 parents · Grade 10 A'],
+      ['whatsapp', 'emerald', 'fab fa-whatsapp', 'PTM on Saturday, 10 AM', '312 parents · Primary'],
+      ['sms', 'indigo', 'far fa-message', 'Bus arriving in 5 minutes', 'Route 3 · 38 parents'],
+      ['whatsapp', 'emerald', 'fab fa-whatsapp', 'Winter break notice', 'All parents · 1,190 sent']
+    ];
+    function cmRow(l, fresh) {
+      return '<div class="cm-row t-' + l[1] + (fresh ? ' fresh' : '') + '"><i class="' + l[2] + '"></i><div><b>' + l[3] + '</b><span>' + l[4] + '</span></div>' +
+        '<i class="ep-badge t-' + (fresh ? 'sky' : 'emerald') + '" style="width:auto;height:auto;border-radius:99px;font-size:.54rem">' + (fresh ? 'sent' : 'delivered') + '</i></div>';
+    }
+    function cmScene(p) {
+      var list = $('[data-cm-list]', p), sent = $('[data-cm="sent"]', p), n = 18420;
+      list.innerHTML = LOGS.slice(3).map(function (l) { return cmRow(l, false); }).join('');
+      sent.textContent = inr(n);
+      [2, 1, 0].forEach(function (li, k) {
+        later(900 + k * 1700, function () {
+          list.insertAdjacentHTML('afterbegin', cmRow(LOGS[li], true));
+          while (list.children.length > 6) list.removeChild(list.lastElementChild);
+          var add = [1, 42, 1][k];
+          tween(n, n + add, 600, function (v) { sent.textContent = inr(v); });
+          n += add;
+          later(1200, function () {
+            var b = $('.ep-badge', list.firstElementChild);
+            if (b) { b.className = 'ep-badge t-emerald'; b.textContent = 'delivered'; }
+          });
+        });
+      });
+    }
+
+    var SCENES = { fees: feeScene, attendance: attScene, exams: examScene, transport: busScene, app: appScene, whatsapp: cmScene };
+
+    var DUR = 8000;
+    var idx = 0, elapsed = 0, auto = !REDUCED, hover = false, started = false;
     var vis = trackVisible(mx);
+    function stopAuto() { auto = false; if (tabs[idx]) tabs[idx].style.setProperty('--p', 1); }
+
+    function runScene() {
+      clearScene();
+      var key = tabs[idx].getAttribute('data-mx');
+      if (started && SCENES[key] && P[key]) SCENES[key](P[key]);
+    }
 
     function show(i, fromUser) {
       idx = (i + tabs.length) % tabs.length;
@@ -269,10 +498,8 @@
         if (p.getAttribute('data-mx') === key) { void p.offsetWidth; p.classList.add('active'); }
       });
       elapsed = 0;
-      if (fromUser) {
-        auto = false;
-        tabs[idx].style.setProperty('--p', 1);
-      }
+      if (fromUser) stopAuto();
+      runScene();
       /* keep the active tab in view on narrow screens (scroll the strip only, never the page) */
       if (tabBar && tabBar.scrollWidth > tabBar.clientWidth) {
         var t = tabs[idx];
@@ -293,12 +520,13 @@
       stage.addEventListener('mouseleave', function () { hover = false; });
     }
     show(0, false);
+    whenVisible(stage || mx, function () { started = true; runScene(); }, 0.35);
 
     var last = null;
     function loop(ts) {
       if (last === null) last = ts;
       var dt = ts - last; last = ts;
-      if (auto && !hover && vis.on && !document.hidden) {
+      if (auto && started && !hover && vis.on && !document.hidden) {
         elapsed += Math.min(dt, 100);
         tabs[idx].style.setProperty('--p', Math.min(1, elapsed / DUR).toFixed(4));
         if (elapsed >= DUR) show(idx + 1, false);
